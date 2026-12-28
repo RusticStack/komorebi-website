@@ -10,14 +10,14 @@ description: Pin a self-signed or private-CA mail server's certificate in Komore
 
 Nothing is saved before you confirm, and no password is sent before the secure connection is up.
 
-> **If the certificate changes.** A pinned server that shows another certificate is refused before any password is sent. **Review certificate** shows the old and new fingerprints.
+> **If the certificate changes.** Komorebi checks it against your choice below. If the check fails, it stops before sending a password. **Review certificate** shows the old and new fingerprints.
 
 <details>
 <summary>Which one to choose</summary>
 
 - **This exact certificate:** a renewal needs a new review.
 - **This server key:** survives a renewal that keeps the key.
-- **The issuing CA:** trusts everything that CA signs.
+- **The issuing CA** requires a certificate for this server’s host name that chains to the chosen CA.
 - **Forget certificate**, on the account's page, removes the pin.
 
 </details>

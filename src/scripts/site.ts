@@ -181,7 +181,8 @@ if (!still.matches && "IntersectionObserver" in window) {
 // of the window.
 {
   const links = new Map<string, HTMLAnchorElement>();
-  for (const a of document.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']")) links.set(a.hash.slice(1), a);
+  // The hash property percent-encodes accented Portuguese headings. The attribute matches the id.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']")) links.set(a.getAttribute("href")!.slice(1), a);
   const headings = [...document.querySelectorAll<HTMLElement>(".prose h2[id]")].filter((h) => links.has(h.id));
   if (headings.length && "IntersectionObserver" in window) {
     let current: HTMLAnchorElement | undefined;

@@ -14,11 +14,11 @@ Any provider with IMAP and SMTP and a password or app password. 26 are built in,
 
 ## Does it work with Gmail or Outlook.com?
 
-Gmail does, with an app password. Outlook.com and Microsoft 365 do not yet: they need Microsoft sign-in, which Komorebi does not have, and the list says so.
+Gmail works if your account lets you [create an app password](/docs/adding-an-account). Outlook.com and Microsoft 365 require Microsoft sign-in, which Komorebi does not support. [Importing from classic Outlook](/docs/adding-an-account#outlook) still requires a supported account.
 
 ## Why does SmartScreen warn?
 
-The installer is not Authenticode-signed yet. Check its SHA-256 on the [download page](/download), then choose **More info** and **Run anyway**.
+The installer has no Authenticode signature yet. [Check the file’s SHA-256](/download#check) before opening it.
 
 ## Does it send anything to its developers?
 
@@ -28,13 +28,17 @@ No. There is no telemetry and no Komorebi server. See [what leaves your PC](/doc
 
 English and European Portuguese. It follows the Windows display language; **Settings > General > Language** can pin one.
 
-## What changed in Komorebi 1.0?
+## Where did the theme setting go?
 
-A new interface on the same mail engine. Your accounts, mail, rules, contacts and settings carry over. Idle memory and CPU use are higher than in 0.7, and reducing them is planned. High contrast themes are not supported. See the [changelog](/changelog).
+Open [Settings > Appearance](/docs/appearance) to follow Windows, pick a light or dark theme or set your own colours and background. High contrast themes are unavailable.
+
+## What changed in Komorebi 1.1?
+
+You can [add pictures to messages](/docs/composer), [use tables in signatures](/docs/signatures), [manage folders](/docs/keyboard-shortcuts#folders) and import accounts from classic Outlook. With no message selected, Today shows unread mail and drafts. When there’s no unread mail, you see the Rest scene. See the [changelog](/changelog).
 
 ## Is there a calendar?
 
-Not in 1.0; it is planned for a later version. A meeting invitation still shows a card with **Accept**, **Tentative**, **Decline** (the reply goes only to the organizer) and **Save .ics**.
+No. An invitation shows a card with **Accept**, **Tentative** and **Decline**. Your reply goes only to the organiser. Use **Save .ics** to open the invitation in your calendar app.
 
 ## Does it run on Arm, macOS or Linux?
 

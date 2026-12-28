@@ -1,22 +1,14 @@
 ---
 title: Instalar o Komorebi
 lede: O Komorebi no seu PC em cerca de dois minutos.
-description: Instale o Komorebi no Windows 10 ou 11 (64 bits) em poucos cliques, ou descompacte a cópia portátil, e passe o aviso do SmartScreen.
+description: Verifique a transferência do Komorebi, instale-o no Windows 10 ou 11 (64 bits) ou descompacte a cópia portátil e adicione ou importe uma conta.
 ---
 
 1. Prima **Transferir para Windows** na [página de transferência](/pt/download).
-2. Execute o instalador. Não precisa de direitos de administrador.
-3. Prima **Adicionar a sua conta de e-mail**. Depois [adicione a sua conta](/pt/docs/adding-an-account).
+2. Execute o instalador. A instalação predefinida para o seu utilizador do Windows dispensa direitos de administrador.
+3. No ecrã de boas-vindas, [adicione a sua conta de e-mail](/pt/docs/adding-an-account) ou [importe contas e assinaturas do Outlook clássico](/pt/docs/adding-an-account#outlook).
 
-> **Se o Windows protegeu o seu PC.** O instalador ainda não tem assinatura de código, por isso o SmartScreen pode mostrar um aviso na primeira vez. Confirme o ficheiro (abaixo), escolha **Mais informações** e depois **Executar mesmo assim**.
-
-<details>
-<summary>Confirme primeiro o ficheiro</summary>
-
-- No PowerShell, na pasta da transferência, execute `(Get-FileHash .\komorebi-<versão>-setup.exe).Hash.ToLower()`.
-- O resultado tem de ser igual ao SHA-256 da página de transferência e à linha desse ficheiro no `SHA256SUMS` da versão.
-
-</details>
+> **O Windows SmartScreen pode mostrar um aviso.** O instalador ainda não tem assinatura Authenticode. [Confirme o SHA-256 do ficheiro](/pt/download#check) antes de o abrir. A página de transferência tem um comando do PowerShell para cada ficheiro.
 
 <details>
 <summary>Outras formas de instalar</summary>
@@ -28,12 +20,12 @@ description: Instale o Komorebi no Windows 10 ou 11 (64 bits) em poucos cliques,
 </details>
 
 <details>
-<summary>Vindo da versão 0.7</summary>
+<summary>Atualizar a versão 0.7 ou 1.0</summary>
 
-Instale por cima. As contas, o correio, as regras, os contactos e as definições passam para a nova versão.
+Instale por cima da versão anterior. Mantém as contas, o correio, as regras, os contactos e as definições. Para mudar o tema ou escolher uma imagem de fundo, abra [Definições > Aspeto](/pt/docs/appearance).
 
 </details>
 
 ## Desinstalar
 
-Use Definições do Windows > Aplicações. O desinstalador pergunta se também deve apagar `%LOCALAPPDATA%\komorebi`; Não é a predefinição. As palavras-passe guardadas ficam até [remover os seus dados](/pt/docs/remove-your-data).
+Para apagar as palavras-passe guardadas, [remova os seus dados](/pt/docs/remove-your-data) antes de desinstalar. Depois use **Definições do Windows > Aplicações**. O desinstalador pergunta se também deve apagar `%LOCALAPPDATA%\komorebi`. A opção predefinida é **Não**.

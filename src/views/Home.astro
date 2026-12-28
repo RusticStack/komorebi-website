@@ -31,7 +31,7 @@ const copy = pt
       fine: size ? `Gratuito. ${size}. Windows 10 e 11.` : "Gratuito. Windows 10 e 11.",
       notes: "Antes de instalar",
       alt: "O Komorebi com a caixa de entrada e uma newsletter aberta no painel de leitura",
-      caption: "Uma newsletter, desenhada pelo próprio Komorebi. Segue o tema do Windows, claro ou escuro.",
+      caption: "Uma newsletter no tema predefinido do Komorebi.",
       film: "Filme de apresentação do Komorebi, sem som",
       filmCaption: "40 segundos, sem som. As palavras estão na imagem; as legendas ligam-se nos controlos.",
     }
@@ -43,7 +43,7 @@ const copy = pt
       fine: size ? `Free. ${size}. Windows 10 and 11.` : "Free. Windows 10 and 11.",
       notes: "Before you install",
       alt: "Komorebi with the inbox and a newsletter open in the reading pane",
-      caption: "A newsletter, drawn by Komorebi itself. It follows the Windows theme, light or dark.",
+      caption: "A newsletter in Komorebi’s default theme.",
       film: "Komorebi launch film, silent",
       filmCaption: "40 seconds, no sound. The words are in the picture; captions are in the controls.",
     };
@@ -53,7 +53,7 @@ const proof = [
   { value: "200 ms", prefix: pt ? "menos de" : "under", label: pt ? "do clique à janela aberta" : "from a click to its window" },
   { value: "600 ms", prefix: pt ? "menos de" : "under", label: pt ? "para listar uma pasta guardada" : "to list a cached folder" },
   ...(size ? [{ value: size, prefix: "", label: pt ? "o instalador inteiro" : "the whole installer" }] : []),
-  { value: "0", prefix: "", label: pt ? "telemetria, anúncios ou relatórios de falhas" : "telemetry, ads or crash reports" },
+  { value: "0", prefix: "", label: pt ? "telemetria, anúncios ou envio de relatórios de falhas" : "telemetry, ads or crash reports uploaded" },
 ];
 
 // Read, Reply, Sort, Keep: four sections, each with the part of the app it talks about.
@@ -63,11 +63,11 @@ const features = [
     eyebrow: pt ? "Ler" : "Read",
     title: pt ? "Correio desenhado pelo Komorebi, não por um browser." : "Mail drawn by Komorebi, not by a browser.",
     text: pt
-      ? "O Komorebi faz a paginação do correio HTML com o seu próprio motor. Não há nenhum motor web lá dentro, e as imagens remotas ficam bloqueadas até as carregar, por isso os pixéis de rastreio nunca disparam."
-      : "Komorebi lays out HTML mail with its own engine. There is no web engine inside, and remote images stay blocked until you load them, so tracking pixels never fire.",
+      ? "O Komorebi apresenta as mensagens HTML com o seu próprio motor. Mostra as imagens incluídas na mensagem e só transfere imagens da Internet com a sua autorização."
+      : "Komorebi lays out HTML mail with its own engine. Pictures sent inside a message appear straight away. Images from the web stay blocked until you allow them to load.",
     points: pt
-      ? ["Claro e escuro, a seguir o Windows", "Separadores e janelas separadas", "Convites de reunião num cartão, com Guardar .ics"]
-      : ["Light and dark, following Windows", "Tabs and separate windows", "Meeting invitations on a card, with Save .ics"],
+      ? ["Temas claros e escuros, cores e imagens de fundo à sua escolha", "Separadores e janelas separadas", "Convites de reunião num cartão, com Guardar .ics"]
+      : ["Light and dark themes, custom colours and backgrounds", "Tabs and separate windows", "Meeting invitations on a card, with Save .ics"],
     alt: pt ? "Uma newsletter aberta no painel de leitura do Komorebi" : "A newsletter open in Komorebi's reading pane",
   },
   {
@@ -75,8 +75,8 @@ const features = [
     eyebrow: pt ? "Responder" : "Reply",
     title: pt ? "Escreva como deve ser, e envie." : "Write it properly, then send.",
     text: pt
-      ? "Tipos de letra, cores, listas, tabelas e assinaturas com nome. Os destinatários tornam-se etiquetas, e um endereço incompleto é assinalado antes de enviar."
-      : "Fonts, colours, lists, tables and named signatures. Recipients turn into chips, and an incomplete address is flagged before you send.",
+      ? "Cole uma imagem na mensagem e ajuste o tamanho. A imagem segue com o correio. Nas assinaturas, combine texto, imagens e tabelas ou importe as que já usa no Outlook clássico."
+      : "Paste a picture into your message and resize it there. It travels with the mail. Combine text, pictures and tables in a signature or import one from classic Outlook.",
     points: pt ? ["Rascunhos e anexos", "Ctrl+Enter envia", "Ctrl+Z desfaz o último envio"] : ["Drafts and attachments", "Ctrl+Enter sends", "Ctrl+Z undoes the last send"],
     alt: pt ? "O editor de mensagens do Komorebi, com a barra de formatação e uma assinatura" : "Komorebi's composer, with the formatting bar and a signature",
   },
@@ -87,7 +87,7 @@ const features = [
     text: pt
       ? "Mover, apagar, marcar como lida ou importante, à medida que o correio chega, neste PC. Copie-as como um script Sieve para os filtros do seu fornecedor."
       : "Move, delete, mark read or important as mail arrives, on this PC. Copy them as a Sieve script for your provider's own filters.",
-    points: pt ? ["Correm de cima para baixo", "Nunca reencaminham nem respondem", "Uma lista do que fizeram"] : ["They run top to bottom", "They never forward or auto-reply", "A list of what they did"],
+    points: pt ? ["Crie e mude o nome de pastas na barra lateral", "As regras nunca reencaminham nem respondem", "Uma lista do que fizeram"] : ["Create and rename folders in the sidebar", "Rules never forward or auto-reply", "A list of what they did"],
     alt: pt ? "A lista de regras nas Definições do Komorebi" : "The list of rules in Komorebi's Settings",
   },
   {
@@ -95,11 +95,11 @@ const features = [
     eyebrow: pt ? "Guardar" : "Keep",
     title: pt ? "O seu correio fica consigo." : "Your mail stays with you.",
     text: pt
-      ? "Sem conta Komorebi e sem servidor Komorebi. As palavras-passe ficam no Gestor de Credenciais do Windows, a cache pode ser cifrada e Remover todos os dados apaga tudo o que o Komorebi guardou."
-      : "No Komorebi account and no Komorebi server. Passwords live in Windows Credential Manager, the cache can be encrypted, and Remove all data clears everything Komorebi kept.",
+      ? "Sem conta Komorebi e sem servidor Komorebi. As palavras-passe ficam no Gestor de Credenciais do Windows e pode cifrar a cache de correio neste PC."
+      : "No Komorebi account and no Komorebi server. Passwords live in Windows Credential Manager and you can encrypt the mail cache on this PC.",
     points: pt
-      ? ["Todas as ligações com TLS ou STARTTLS", "Um registo de diagnóstico que fica no PC", "Sem IA a ler o seu correio"]
-      : ["Every connection over TLS or STARTTLS", "A diagnostics log that stays on the PC", "No AI reading your mail"],
+      ? ["Ligações de correio com TLS ou STARTTLS", "Um registo de diagnóstico que fica no PC", "Sem IA a ler o seu correio"]
+      : ["Mail connections over TLS or STARTTLS", "A diagnostics log that stays on the PC", "No AI reading your mail"],
     alt: pt ? "As definições de privacidade do Komorebi" : "Komorebi's privacy settings",
   },
 ];
@@ -170,7 +170,7 @@ const shortcuts = [
             </span>
           </button>
         </div>
-        <figcaption class="cap">{copy.caption}</figcaption>
+        <figcaption class="cap">{copy.caption} <a href={p("/docs/appearance")}>{pt ? "Mudar o tema" : "Change the theme"}</a></figcaption>
       </figure>
     </div>
   </section>
@@ -250,7 +250,7 @@ const shortcuts = [
         <li class="tile t-small">
           <p class="tile-big">{size ?? "200 ms"}</p>
           <h3>{pt ? "Pequeno" : "Small"}</h3>
-          <p>{pt ? "Um instalador por utilizador, sem direitos de administrador. A janela abre em menos de 200 ms, e nada é redesenhado enquanto espera." : "A per-user installer with no administrator rights. Its window is up in under 200 ms, and nothing is redrawn while it waits."}</p>
+          <p>{pt ? "A instalação para o seu utilizador dispensa direitos de administrador. A janela abre em menos de 200 ms." : "Install for your Windows user without administrator rights. The window opens in under 200 ms."}</p>
         </li>
         <li class="tile t-private">
           <p class="tile-big">0</p>
@@ -265,7 +265,7 @@ const shortcuts = [
         <li class="tile t-quiet tile-pic">
           <div class="tile-text">
             <h3>{pt ? "Sossegado" : "Quiet"}</h3>
-            <p>{pt ? "Sem feed nem contadores a pedir atenção. Uma mensagem por ler é um ponto cheio; depois de lida, fica sossegada." : "No feed and no badges asking for attention. Unread mail is a solid spot; once read, it goes quiet."}</p>
+            <p>{pt ? "Sem mensagem selecionada, vê o correio por ler e os rascunhos. Quando já leu tudo, surge uma paisagem que acompanha a hora do dia." : "With no message selected, Today shows unread mail and drafts. Once you’ve read everything, the Rest scene follows the time of day."}</p>
           </div>
           <Shot name="list" alt={pt ? "A lista de mensagens do Komorebi" : "Komorebi's message list"} sizes="(min-width: 900px) 392px, 100vw" class="tile-shot" />
         </li>

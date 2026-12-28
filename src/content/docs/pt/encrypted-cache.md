@@ -15,6 +15,6 @@ description: Cifre a cache local de correio do Komorebi com AES-256-GCM e uma ch
 
 - Cada página da cache é selada com AES-256-GCM.
 - A chave está em `cache.sqlite3.key`, protegida pelo Windows para que só o seu utilizador a desbloqueie.
-- As cópias de anexos em `cache.drafts` e `cache.open` não são cifradas.
+- Os anexos e as imagens dos rascunhos em `cache.drafts` ficam por cifrar, tal como os anexos abertos em `cache.open`.
 
 </details>

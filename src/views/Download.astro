@@ -32,8 +32,8 @@ const options = [
     size: installerSize(locale),
     sha256: installer?.sha256 ?? null,
     text: pt
-      ? "Instala o komorebi.exe para o seu utilizador do Windows, sem direitos de administrador, com um atalho no menu Iniciar. Atualiza-se a partir de Definições > Acerca de."
-      : "Installs komorebi.exe for your Windows user, with no administrator rights, and adds a Start menu shortcut. It updates itself from Settings > About.",
+      ? "Instala o komorebi.exe para o seu utilizador do Windows, sem direitos de administrador, com um atalho no menu Iniciar. Procure atualizações em Definições > Acerca de."
+      : "Installs komorebi.exe for your Windows user without administrator rights and adds a Start menu shortcut. Check for updates in Settings > About.",
   },
   {
     key: "portable",
@@ -48,9 +48,10 @@ const options = [
   },
 ].filter((option) => option.key === "installer" || portable || !release);
 const title = pt ? "Transferir o Komorebi para Windows" : "Download Komorebi for Windows";
+const version = release ? ` ${release.version}` : "";
 const description = pt
-  ? "Transfira o Komorebi para Windows 10 e 11: o instalador ou o zip portátil, o SHA-256, os requisitos e o que esperar do Windows SmartScreen."
-  : "Download Komorebi for Windows 10 and 11: the installer or the portable zip, the SHA-256, the requirements and what to expect from Windows SmartScreen.";
+  ? `Transfira o Komorebi${version} para Windows 10 e 11 (x64). Escolha o instalador ou o zip portátil e confirme o SHA-256 do ficheiro.`
+  : `Download Komorebi${version} for Windows 10 and 11 (x64). Choose the installer or portable zip and check the SHA-256 of your download.`;
 ---
 
 <Base
@@ -119,11 +120,11 @@ const description = pt
           {
             pt ? (
               <p>
-                O instalador ainda não tem assinatura Authenticode, por isso o Windows SmartScreen pode mostrar um aviso na primeira vez. Confirme o SHA-256 e escolha <strong>Mais informações</strong> e <strong>Executar mesmo assim</strong>. <a href={p("/code-signing")}>Política de assinatura de código</a>.
+                O instalador ainda não tem assinatura Authenticode. O Windows SmartScreen pode mostrar um aviso. <a href="#check">Confirme o SHA-256</a> antes de abrir o ficheiro. <a href={p("/code-signing")}>Política de assinatura de código</a>.
               </p>
             ) : (
               <p>
-                The installer is not Authenticode-signed yet, so Windows SmartScreen may warn the first time. Check the SHA-256, then choose <strong>More info</strong> and <strong>Run anyway</strong>. <a href={p("/code-signing")}>Code signing policy</a>.
+                The installer has no Authenticode signature yet, so Windows SmartScreen may show a warning. <a href="#check">Check the SHA-256</a> before you open the file. <a href={p("/code-signing")}>Code signing policy</a>.
               </p>
             )
           }
@@ -133,23 +134,18 @@ const description = pt
       <section aria-labelledby="check">
         <h2 id="check">{pt ? "Verificar o ficheiro" : "Check the file"}</h2>
         <div class="prose">
-          {
-            sums || !release ? (
-              <p>
-                {pt ? "Cada versão traz o SHA-256 de todos os seus ficheiros em " : "Every release lists the SHA-256 of each of its files in "}
-                <a href={sums ?? releasePage}>SHA256SUMS</a>
-                {pt ? ". No PowerShell, na pasta da transferência, o resultado de" : ". In PowerShell, in the download folder, the result of"}
-              </p>
-            ) : (
-              <p>
-                {pt ? "O SHA-256 do instalador está acima e no ficheiro .sha256 da " : "The installer's SHA-256 is above and in the .sha256 file on the "}
-                <a href={releasePage}>{pt ? "página da versão" : "release page"}</a>
-                {pt ? ". No PowerShell, na pasta da transferência, o resultado de" : ". In PowerShell, in the download folder, the result of"}
-              </p>
-            )
-          }
-          <pre><code>{`(Get-FileHash .\\${options[0].name}).Hash.ToLower()`}</code></pre>
-          <p>{pt ? "tem de ser igual a esse valor. Se for diferente, apague o ficheiro e transfira-o de novo." : "must match that value. If it differs, delete the file and download it again."}</p>
+          <p>{pt ? "Abra o PowerShell na pasta da transferência e execute o comando do ficheiro que escolheu." : "Open PowerShell in your download folder and run the command for the file you chose."}</p>
+          {options.map((option) => (
+            <>
+              <p><strong>{option.title}</strong></p>
+              <pre><code>{`(Get-FileHash .\\${option.name}).Hash.ToLower()`}</code></pre>
+            </>
+          ))}
+          <p>
+            {pt ? "Compare o resultado com o SHA-256 do mesmo ficheiro em " : "Compare the result with the SHA-256 for the same file in "}
+            <a href={sums ?? releasePage}>{sums ? "SHA256SUMS" : pt ? "GitHub" : "the GitHub release"}</a>.
+            {pt ? " Se for diferente, não abra o ficheiro." : " If it differs, do not open the file."}
+          </p>
         </div>
       </section>
 
@@ -164,7 +160,10 @@ const description = pt
                 : "DirectX 11. Without a usable graphics card, Komorebi draws with Windows' software renderer."}
             </li>
             <li>{pt ? "Uma conta de email com IMAP e SMTP e uma palavra-passe ou palavra-passe de aplicação." : "An email account with IMAP and SMTP and a password or app password."}</li>
-            <li>{pt ? "Não há início de sessão OAuth: contas que o exigem, como Gmail e Microsoft 365, não funcionam." : "There is no OAuth sign-in: accounts that require it, such as Gmail and Microsoft 365, do not work."}</li>
+            <li>
+              {pt ? "O Gmail funciona se a conta permitir palavras-passe de aplicação. O Outlook.com e o Microsoft 365 requerem início de sessão da Microsoft, ainda indisponível. " : "Gmail works if your account allows app passwords. Outlook.com and Microsoft 365 require Microsoft sign-in, which is unavailable. "}
+              <a href={p("/docs/adding-an-account")}>{pt ? "Adicionar uma conta" : "Add an account"}</a>.
+            </li>
           </ul>
         </div>
       </section>

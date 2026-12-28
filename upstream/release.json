@@ -1,22 +1,22 @@
 {
-  "tag": "v1.0.2",
-  "version": "1.0.2",
-  "name": "Komorebi 1.0.2",
-  "publishedAt": "2026-11-14T17:03:07Z",
-  "htmlUrl": "https://github.com/RusticStack/komorebi/releases/tag/v1.0.2",
+  "tag": "v1.1.2",
+  "version": "1.1.2",
+  "name": "Komorebi 1.1.2",
+  "publishedAt": "2026-11-16T17:58:00Z",
+  "htmlUrl": "https://github.com/RusticStack/komorebi/releases/tag/v1.1.2",
   "installer": {
-    "name": "komorebi-1.0.2-setup.exe",
-    "size": 7840376,
-    "url": "https://github.com/RusticStack/komorebi/releases/download/v1.0.2/komorebi-1.0.2-setup.exe",
-    "sha256": "79225a6857a5ce1d29b1aa62971a0b59922185465bf7ed38e2df1fcfb56d1e47",
-    "sha256Url": "https://github.com/RusticStack/komorebi/releases/download/v1.0.2/komorebi-1.0.2-setup.exe.sha256"
+    "name": "komorebi-1.1.2-setup.exe",
+    "size": 8257237,
+    "url": "https://github.com/RusticStack/komorebi/releases/download/v1.1.2/komorebi-1.1.2-setup.exe",
+    "sha256": "7548bc7f69079b889ae8f06ab22bae18811357a697cfc69507da1a9e2e05b7fa",
+    "sha256Url": "https://github.com/RusticStack/komorebi/releases/download/v1.1.2/komorebi-1.1.2-setup.exe.sha256"
   },
   "portable": {
-    "name": "komorebi-1.0.2-portable-x64.zip",
-    "size": 8742453,
-    "url": "https://github.com/RusticStack/komorebi/releases/download/v1.0.2/komorebi-1.0.2-portable-x64.zip",
-    "sha256": "4af528039e3d153244f7fc847744ece78d20ad40d98bd6883a0482842798620e"
+    "name": "komorebi-1.1.2-portable-x64.zip",
+    "size": 9436984,
+    "url": "https://github.com/RusticStack/komorebi/releases/download/v1.1.2/komorebi-1.1.2-portable-x64.zip",
+    "sha256": "d9a1e45f22b487630c25e3d18a282f114f7764ce297877f43971a48ef25df8d0"
   },
-  "sha256sumsUrl": "https://github.com/RusticStack/komorebi/releases/download/v1.0.2/SHA256SUMS",
-  "fetchedFrom": "https://github.com/RusticStack/komorebi/tree/v1.0.2"
+  "sha256sumsUrl": "https://github.com/RusticStack/komorebi/releases/download/v1.1.2/SHA256SUMS",
+  "fetchedFrom": "https://github.com/RusticStack/komorebi/tree/v1.1.2"
 }

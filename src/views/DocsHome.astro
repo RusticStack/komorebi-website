@@ -13,8 +13,8 @@ const t = ui(locale);
 const pt = locale === "pt";
 const title = pt ? "Ajuda do Komorebi" : "Komorebi help";
 const description = pt
-  ? "Respostas curtas sobre o Komorebi: instalar, adicionar uma conta, escrever correio, regras, contactos, privacidade e atalhos de teclado."
-  : "Short answers about Komorebi: installing, adding an account, writing mail, rules, contacts, privacy and keyboard shortcuts.";
+  ? "Aprenda a instalar o Komorebi, adicionar contas, importar do Outlook clássico, mudar o tema, escrever mensagens e gerir a privacidade."
+  : "Learn how to install Komorebi, add accounts, import from classic Outlook, change the theme, write messages and manage privacy settings.";
 ---
 
 <Docs
@@ -26,7 +26,7 @@ const description = pt
   jsonLd={[breadcrumbs([{ name: "Komorebi", path: localePath(locale, "/") }, { name: t.help, path: localePath(locale, "/docs") }])]}
 >
   <h1 class="docs-title">{t.help}</h1>
-  <p class="lede">{pt ? "Respostas curtas. Cada uma leva um ou dois minutos." : "Short answers. Each one takes a minute or two."}</p>
+  <p class="lede">{pt ? "Procure uma resposta ou escolha um guia." : "Search for an answer or choose a guide."}</p>
 
   <div class="search" role="search">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.75" cy="6.75" r="5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="m10.5 10.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>

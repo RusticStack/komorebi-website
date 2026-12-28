@@ -18,30 +18,26 @@ const p = (path: string) => localePath(locale, path);
   path="/code-signing"
   title={pt ? "Política de assinatura de código | Komorebi" : "Code signing policy | Komorebi"}
   description={pt
-    ? "Como as versões do Komorebi para Windows são assinadas, quem aprova cada assinatura, de onde vêm as compilações e o que o programa faz com os seus dados."
-    : "How Komorebi's Windows releases are signed, who approves each signing, where the builds come from and what the program does with your data."}
+    ? "Como o Komorebi verifica as atualizações com Ed25519 e em que estado está o pedido de assinatura Authenticode para o instalador do Windows."
+    : "How Komorebi verifies updates with Ed25519 and the status of the application for Authenticode signing of the Windows installer."}
   og="code-signing"
   jsonLd={[breadcrumbs([{ name: "Komorebi", path: p("/") }, { name: t.codeSigning, path: p("/code-signing") }])]}
 >
   <div class="wrap">
     <article class="page">
       <h1>{t.codeSigning}</h1>
-      <p class="lede" lang="en">
-        Free code signing provided by <a href="https://signpath.io" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
-      </p>
+      <p class="lede">{pt ? "O instalador ainda não tem assinatura Authenticode. O Komorebi verifica as atualizações com uma assinatura Ed25519." : "The installer has no Authenticode signature yet. Komorebi verifies in-app updates with an Ed25519 signature."}</p>
       <div class="prose">
-        {pt && <p>Em português: assinatura de código gratuita fornecida pela SignPath.io, certificado da SignPath Foundation.</p>}
-
         <h2 id="status">{pt ? "Estado" : "Status"}</h2>
         <div class="callout">
         {
           pt ? (
             <p>
-              O Komorebi está a candidatar-se à SignPath Foundation para assinatura de código gratuita. Até haver um certificado, as versões não têm assinatura Authenticode e o Windows SmartScreen pode mostrar um aviso quando executa o instalador. Cada versão no GitHub inclui o SHA-256 do instalador (<code>.sha256</code>) e uma assinatura Ed25519 (<code>.sig</code>) que a atualização na aplicação verifica. <a href={p("/docs/updates")}>Como as atualizações são verificadas</a>.
+              A candidatura à <a href="https://signpath.org" rel="noopener">SignPath Foundation</a> para assinatura gratuita pela <a href="https://signpath.io" rel="noopener">SignPath.io</a> está em curso. O Windows SmartScreen pode mostrar um aviso ao executar o instalador. A política abaixo aplica-se quando a assinatura estiver ativa. <a href={p("/docs/updates")}>Como as atualizações são verificadas</a>.
             </p>
           ) : (
             <p>
-              Komorebi is applying to SignPath Foundation for free code signing. Until a certificate is issued, releases are not Authenticode-signed, and Windows SmartScreen may warn when you run the installer. Every release on GitHub carries the installer's SHA-256 (<code>.sha256</code>) and an Ed25519 signature (<code>.sig</code>) that the in-app update verifies. <a href={p("/docs/updates")}>How updates are verified</a>.
+              Komorebi’s application to the <a href="https://signpath.org" rel="noopener">SignPath Foundation</a> for free code signing by <a href="https://signpath.io" rel="noopener">SignPath.io</a> is in progress. Windows SmartScreen may warn when you run the installer. The policy below applies once signing is active. <a href={p("/docs/updates")}>How updates are verified</a>.
             </p>
           )
         }
@@ -80,19 +76,19 @@ const p = (path: string) => localePath(locale, path);
           pt ? (
             <>
               <p>
-                O Komorebi não recolhe dados. Não envia nada ao projeto nem a terceiros: sem telemetria, estatísticas ou relatórios de falhas. As verificações de atualizações só contactam o GitHub: um pedido HTTPS a <code>api.github.com</code> pela versão mais recente, quando prime Procurar atualizações ou no máximo uma vez por dia com a verificação automática ativa, e uma transferência de <code>github.com</code> só quando prime Transferir e instalar.
+                O Komorebi não envia telemetria, estatísticas nem relatórios de falhas. Ao procurar atualizações, consulta o GitHub a pedido ou, se ativar a verificação automática, no máximo uma vez por dia. A transferência só começa quando prime <strong>Transferir e instalar</strong>.
               </p>
               <p>
-                Este programa não transfere nenhuma informação para outros sistemas em rede, a menos que isso seja pedido expressamente pelo utilizador ou pela pessoa que o instala ou utiliza. <a href={p("/privacy")}>Declaração de privacidade</a>.
+                Por predefinição, o Komorebi pode pedir o ícone de uma conta ao site do seu domínio de correio. A <a href={p("/privacy")}>declaração de privacidade</a> descreve estes pedidos e como os desativar.
               </p>
             </>
           ) : (
             <>
               <p>
-                Komorebi collects no data. It sends nothing to the project or to any third party: no telemetry, analytics or crash reports. Update checks contact GitHub only: one HTTPS request to <code>api.github.com</code> for the latest release, when you press Check for updates or at most once a day with automatic checks on, and a download from <code>github.com</code> only when you press Download and install.
+                Komorebi sends no telemetry, analytics or crash reports. It checks GitHub for updates on request or at most once a day if you enable automatic checks. Downloads start only when you press <strong>Download and install</strong>.
               </p>
               <p>
-                This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. <a href={p("/privacy")}>Privacy statement</a>.
+                By default, Komorebi may request an account icon from your mail domain’s website. The <a href={p("/privacy")}>privacy statement</a> describes these requests and how to turn them off.
               </p>
             </>
           )

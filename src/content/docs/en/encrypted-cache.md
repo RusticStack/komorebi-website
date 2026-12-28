@@ -15,6 +15,6 @@ description: Encrypt Komorebi's local mail cache with AES-256-GCM and a key prot
 
 - Every page of the cache is sealed with AES-256-GCM.
 - The key is in `cache.sqlite3.key`, protected by Windows so only your user can unlock it.
-- Copies of attachments in `cache.drafts` and `cache.open` are not encrypted.
+- Draft attachments and inline pictures in `cache.drafts` stay unencrypted, as do opened attachments in `cache.open`.
 
 </details>

@@ -1,27 +1,40 @@
 ---
 title: Add an account
-lede: Your mail in Komorebi, in about a minute.
-description: Add your email account to Komorebi: type your address, enter the password or app password, and open your inbox. Gmail, iCloud, Yahoo and more are built in.
+lede: Sign in with your email address or import accounts from classic Outlook.
+description: Add an account to Komorebi, create an app password for Gmail or another provider, or import accounts and signatures from classic Outlook on this PC.
 ---
 
-1. Press **Add your email account**. Later: **Settings > Accounts > Add another account**.
-2. Type your email address and press **Continue**. Komorebi finds the provider.
-3. Type your password and press **Sign in**.
+1. Press **Add your email account**. For another account, use **Settings > Accounts > Add another account**.
+2. Type your email address and press **Continue**. If Komorebi can’t find your provider, search the list or press **Add provider**.
+3. Enter the password or app password requested and press **Sign in**.
 
-Then **Make it yours** asks for a name and a signature: press **Done**, or **Skip**. When **You're all set** shows, press **Open your inbox**.
+In **Make it yours**, add a name and signature and press **Done**, or press **Skip**. When **You're all set** appears, press **Open your inbox**.
 
-> **App passwords.** Many providers need an app password, not your normal one, and the list says which: "App password needed". Make it in your provider's account settings. Komorebi keeps it in Windows Credential Manager, never in its own files.
+> **App passwords for Gmail and other providers.** If prompted, turn on two-step verification first. Press **Create app password** and confirm to open your provider’s page in your browser. Paste the new password into Komorebi. It removes spaces and saves the password in Windows Credential Manager.
+
+<details>
+<summary>Import from classic Outlook</summary>
+<div id="outlook">
+
+1. Choose **Import from Outlook** on the welcome screen or in **Settings > Accounts**.
+2. Select the accounts and signatures you want from this PC and press **Continue**.
+3. Sign in to each account. Komorebi downloads mail from the server and never reads Outlook’s saved passwords.
+
+The new Outlook keeps accounts and signatures online, so there’s nothing to import from this PC. Import can’t add Outlook.com or Microsoft 365 accounts.
+
+</div>
+</details>
 
 <details>
 <summary>The 26 providers</summary>
 
 - **App password:** AOL Mail, Fastmail, Gmail, Google Workspace, iCloud Mail, Infomaniak, Posteo, Yahoo Mail. Libero Mail and Purelymail only if two-step sign-in is on.
-- **Turn on IMAP first:** GMX, GMX.com, WEB.DE, Zoho Mail. Yandex Mail also needs an app password; mail.com needs a paid plan.
+- **Turn on IMAP first** for GMX, GMX.com, WEB.DE, Zoho Mail and Yandex Mail. Yandex also needs an app password, as does Zoho with two-step sign-in. Mail.com needs a paid plan.
 - **Account password:** Free, mailbox.org, Orange, Postale.io, Seznam Email.
 - **Proton Mail** needs Proton Mail Bridge running on this PC.
-- **Outlook.com** and **Microsoft 365** are not supported yet: they need Microsoft sign-in.
+- **Outlook.com** and **Microsoft 365** are listed but unavailable because Komorebi can’t sign in with Microsoft.
 
-A custom domain is recognized by its mail host ("Your mail is hosted by Postale.io"). Only the domain name is looked up.
+If your domain has no built-in settings, Komorebi looks up its mail host when you press **Continue**. It may also fetch an [account icon from your domain](/docs/privacy-and-network).
 
 </details>
 
@@ -38,7 +51,8 @@ A custom domain is recognized by its mail host ("Your mail is hosted by Postale.
 <summary>If it does not connect</summary>
 
 - A failed check says what went wrong. **Show details** lists every step.
-- "That password didn't work": use an app password. **Set username** helps when your login is not your address.
+- Komorebi has no **Sign in with Google** button. If your Google account can’t create app passwords, you can’t add it yet.
+- Use **Set username** if your login differs from your address.
 
 </details>
 

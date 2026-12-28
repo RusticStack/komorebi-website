@@ -3,11 +3,15 @@
 // and x-default, at least one JSON-LD block that parses, an <html lang>, and no title used twice.
 // The 404 page is checked for noindex instead.
 //   node scripts/check-seo.mjs [dist]
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { releaseId, releaseNotes } from "../src/lib/release-notes.ts";
 
 const SITE = "https://komorebi.rusticstack.com";
 const root = resolve(process.argv[2] ?? "dist");
+const upstream = existsSync(".generated/release.json") ? ".generated" : "upstream";
+const release = JSON.parse(readFileSync(join(upstream, "release.json"), "utf8"));
+const notes = releaseNotes(readFileSync(join(upstream, "CHANGELOG.md"), "utf8"));
 const files = [];
 (function walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -91,8 +95,28 @@ for (const file of files) {
     else {
       if (String(app.offers?.price) !== "0") fail("SoftwareApplication offers.price is not 0");
       if (!/Windows 10/.test(app.operatingSystem ?? "") || !/Windows 11/.test(app.operatingSystem ?? "")) fail("SoftwareApplication operatingSystem is not Windows 10 and 11");
-      if (!/^\d+\.\d+\.\d+/.test(app.softwareVersion ?? "")) fail("SoftwareApplication has no softwareVersion");
-      if (!/^https:\/\//.test(app.downloadUrl ?? "")) fail("SoftwareApplication has no downloadUrl");
+      const lang = rel.startsWith("pt") ? "/pt" : "";
+      const expected = {
+        softwareVersion: release.version,
+        datePublished: release.publishedAt.slice(0, 10),
+        downloadUrl: release.installer.url,
+        installUrl: release.installer.url,
+        releaseNotes: `${SITE}${lang}/changelog#${releaseId(release.version)}`,
+        fileSize: release.installer.size ? `${(release.installer.size / 1e6).toFixed(1)} MB` : undefined,
+      };
+      for (const [field, value] of Object.entries(expected)) {
+        if (app[field] !== value) fail(`SoftwareApplication.${field} does not match ${release.tag}`);
+      }
+    }
+    if (!html.includes(`href="${release.installer.url}"`)) fail("missing installer link");
+    if (rel.endsWith("download.html") && !release.preview) {
+      for (const file of [release.installer, release.portable]) {
+        const size = (file.size / 1e6).toFixed(1).replace(".", rel.startsWith("pt/") ? "," : ".");
+        if (!html.includes(`href="${file.url}"`) || !html.includes(file.sha256) || !html.includes(`${size} MB`)) {
+          fail(`incorrect download details for ${file.name}`);
+        }
+      }
+      if (!html.includes(`href="${release.sha256sumsUrl}"`)) fail("missing SHA256SUMS link");
     }
   }
   if (/(^|\/)docs\/[^/]+\.html$/.test(rel) && !has("BreadcrumbList")) fail("help page without BreadcrumbList JSON-LD");
@@ -112,6 +136,25 @@ const read = (name) => {
   }
 };
 if (!read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push("robots.txt does not name the sitemap");
+if (!read("llms.txt").includes(release.installer.url)) problems.push("llms.txt is missing the current installer");
+if (notes[0]?.version !== release.version) problems.push("changelog and release tag disagree");
+for (const prefix of ["", "pt/"]) {
+  const html = read(`${prefix}changelog.html`);
+  const ids = [...html.matchAll(/ id="(v\d+-\d+-\d+)"/g)].map((match) => match[1]);
+  if (ids.join() !== notes.map((note) => releaseId(note.version)).join()) problems.push(`${prefix}changelog.html has incorrect releases`);
+  if (!read(`${prefix}privacy.html`).includes(`/blob/${release.tag}/PRIVACY.md`)) problems.push(`${prefix}privacy.html has the wrong tag`);
+}
+const rss = read("releases.xml");
+const items = rss.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+if (items.length !== notes.length || notes.some(({ version }, i) =>
+  !items[i].includes(`<title>Komorebi ${version}</title>`) ||
+  !items[i].includes(`/releases/tag/v${version}</link>`) ||
+  !items[i].includes(`>komorebi-${version}</guid>`)
+)) problems.push("RSS items do not match changelog order");
+const published = new Date(release.publishedAt).toUTCString();
+if (!items[0]?.includes(`<pubDate>${published}</pubDate>`) || !rss.includes(`<lastBuildDate>${published}</lastBuildDate>`)) {
+  problems.push("RSS publication time does not match the current release");
+}
 const urls = [...read("sitemap.xml").matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
 if (urls.length !== files.length - 1) problems.push(`sitemap.xml has ${urls.length} urls for ${files.length - 1} indexable pages`);
 for (const u of urls) for (const l of ["en", "pt-PT", "x-default"]) if (!u.includes(`hreflang="${l}"`)) problems.push(`sitemap url without hreflang ${l}: ${/<loc>([^<]*)/.exec(u)?.[1]}`);

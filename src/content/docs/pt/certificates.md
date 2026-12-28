@@ -10,14 +10,14 @@ description: Fixe no Komorebi o certificado de um servidor de correio autoassina
 
 Nada é guardado antes de confirmar, e nenhuma palavra-passe é enviada antes de a ligação segura estar estabelecida.
 
-> **Se o certificado mudar.** Um servidor fixado que apresente outro certificado é recusado antes de qualquer palavra-passe ser enviada. **Rever certificado** mostra a impressão digital antiga e a nova.
+> **Se o certificado mudar.** O Komorebi verifica-o de acordo com a opção que escolheu. Se a verificação falhar, para antes de enviar a palavra-passe. **Rever certificado** mostra a impressão digital antiga e a nova.
 
 <details>
 <summary>Qual escolher</summary>
 
 - **Este certificado exato:** uma renovação exige nova revisão.
 - **Esta chave do servidor:** resiste a uma renovação que mantém a chave.
-- **A AC emissora:** confia em tudo o que essa AC assina.
+- **A AC emissora** exige um certificado válido para o nome do servidor e uma cadeia de certificação até à AC escolhida.
 - **Esquecer certificado**, na página da conta, remove a fixação.
 
 </details>

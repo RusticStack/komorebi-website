@@ -6,7 +6,7 @@ Astro, static output, one hand-written stylesheet (`src/styles/site.css`) and a 
 
 ## Develop
 
-Node 22.18 or newer and pnpm.
+Node 22.23.4 or newer and pnpm.
 
 ```shell
 pnpm install
@@ -18,9 +18,10 @@ Build and check the static output in `dist/`:
 ```shell
 pnpm build
 pnpm preview
+pnpm test          # isolated upstream refresh, offline fallback and changelog tests
 pnpm typecheck     # astro check
 pnpm check:links   # every internal link, image and #fragment
-pnpm check:seo     # title, description, canonical, hreflang and JSON-LD on every page; no title twice
+pnpm check:seo     # page metadata, release links, localized downloads, checksums and RSS order
 pnpm check:csp     # the Content-Security-Policy in vercel.json matches the inline code in dist; no other inline code
 pnpm csp:update    # rewrite the policy's hashes in vercel.json after editing site.css or the head script
 pnpm serve         # serve dist with vercel.json's headers and redirects (use it, not preview, to see the CSP or run Lighthouse)
@@ -29,13 +30,15 @@ pnpm words         # help page word counts, now and on origin/main
 
 ## What comes from the Komorebi repository
 
-`pnpm build` first runs `scripts/upstream.mjs`. It asks the GitHub API for the latest Komorebi release, reads the installer's SHA-256 from its `.sha256` asset, and fetches `CHANGELOG.md`, `PRIVACY.md` and `README.md` at that release's tag into `.generated/` (ignored by git):
+`pnpm build` first runs `scripts/upstream.mjs`. It asks GitHub for the latest stable Komorebi release and fetches `CHANGELOG.md`, `PRIVACY.md` and `README.md` at that release's tag into `.generated/` (ignored by git). The first dated release in the changelog must match the tag.
 
-- the download buttons and the JSON-LD `downloadUrl` point at that release's installer, `komorebi-<version>-setup.exe`, or at `releases/latest` when there is none;
-- the download page shows the version, size and date, and the installer and (from 1.0 on) the portable zip, `komorebi-<version>-portable-x64.zip`, each with its SHA-256 from the installer's `.sha256` asset or from the release's `SHA256SUMS`;
-- the Changelog page and `/releases.xml` (RSS) render `CHANGELOG.md`; the Privacy page renders `PRIVACY.md` under a ten-line summary.
+- The download buttons and JSON-LD `downloadUrl` point at that release's installer, `komorebi-<version>-setup.exe`.
+- The download page shows the version, size and date for the installer and portable zip, `komorebi-<version>-portable-x64.zip`. Each SHA-256 comes from the exact filename in `SHA256SUMS`, checked against the GitHub asset digest when available. The installer's `.sha256` file must agree.
+- The Changelog page and `/releases.xml` (RSS) render published entries from `CHANGELOG.md` in file order. The Privacy page renders `PRIVACY.md` under a ten-line summary.
 
-When GitHub cannot be reached, the build uses the snapshot committed in `upstream/` (`KOMOREBI_UPSTREAM_OFFLINE=1` forces it). Refresh it after a release with `pnpm sync:upstream` and commit the result.
+When GitHub is unavailable or the release is incomplete, a normal build uses the snapshot committed in `upstream/`. Set `KOMOREBI_UPSTREAM_OFFLINE=1` to force this mode. The online build warns if the committed tag lags behind GitHub.
+
+After an app release, run `pnpm sync:upstream` with both mode variables unset. This command fails if the fetch or validation fails, leaving the previous snapshot in place. Review `git diff -- upstream`, update the English and Portuguese guides and changelog summaries, then check `pnpm build`, `pnpm check:links` and `pnpm check:seo` with and without offline mode before committing.
 
 To see the site as it will be for a version that is not released yet, point `KOMOREBI_UPSTREAM_LOCAL` at a Komorebi checkout and build: `$env:KOMOREBI_UPSTREAM_LOCAL = '..\komorebi'; pnpm build` in PowerShell. It takes the three files from that checkout, the version from its `Cargo.toml`, dates its "Unreleased" changelog entry today and uses the file names the release will have, without sizes or hashes. Such a build is for checking only; never deploy it.
 

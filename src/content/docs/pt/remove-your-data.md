@@ -1,14 +1,22 @@
 ---
 title: Remover os seus dados
-lede: Um botão remove tudo o que o Komorebi guarda neste PC.
-description: Remova todas as palavras-passe, ficheiros de cache e definições que o Komorebi guardou no seu PC, antes de desinstalar ou de entregar o PC.
+lede: Remova os dados locais antes de desinstalar. O correio nos servidores fica intacto.
+description: Remova a imagem de fundo local, as palavras-passe guardadas, a cache de correio e as definições do Komorebi antes de desinstalar ou de entregar o PC.
 ---
 
-1. Abra **Definições > Privacidade**.
-2. Prima **Remover todos os dados** e confirme.
+> **Guarde primeiro uma cópia do correio por enviar fora do Komorebi.** Vai perder os rascunhos locais e as mensagens em espera na Caixa de saída.
 
-O Komorebi apaga do Gestor de Credenciais todas as palavras-passe guardadas e depois tudo o que está na sua pasta de dados: correio, rascunhos, Caixa de saída, definições e registos. No fim, fecha-se. Definições do Windows > Aplicações também remove o programa.
+1. Se escolheu uma imagem de fundo, use **Definições > Aspeto > Repor aspeto** para apagar a cópia local (`cache.appearance\background.png`).
+2. Abra **Definições > Privacidade**.
+3. Prima **Remover todos os dados** e confirme.
 
-> **Os seus servidores não são tocados.** O correio neles fica. Se uma palavra-passe não puder ser apagada, o Komorebi para aí e não remove nenhum ficheiro, para poder tentar de novo.
+O Komorebi apaga do Gestor de Credenciais do Windows as palavras-passe das contas que constam da cache. Depois fecha-se e remove a cache, as definições e os registos. Pode agora desinstalá-lo em **Definições do Windows > Aplicações**. A desinstalação por si só mantém as palavras-passe guardadas.
+
+<details>
+<summary>Se ficarem dados por remover</summary>
+
+Se não conseguir apagar uma palavra-passe, o Komorebi para antes de remover qualquer ficheiro. As palavras-passe já apagadas não são repostas. Tente de novo. Se uma cache danificada deixou palavras-passe de contas que já não aparecem na lista, remova essas entradas no Gestor de Credenciais. O Komorebi indica os ficheiros que não conseguiu apagar para que os possa remover à mão.
+
+</details>
 
 Para remover só uma conta, use **Definições > Contas**, abra a conta e prima **Remover**.

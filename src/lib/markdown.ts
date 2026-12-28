@@ -36,6 +36,8 @@ export function headings(html: string): { id: string; text: string }[] {
 /** Plain text of an HTML fragment, for the search index, word counts and llms-full.txt. */
 export function textOf(html: string): string {
   return html
+    // Keep keyboard shortcuts searchable as typed, e.g. Ctrl+Shift+N.
+    .replace(/<\/kbd><span class="plus">\+<\/span><kbd>/g, "+")
     .replace(/<[^>]+>/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")

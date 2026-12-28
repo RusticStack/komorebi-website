@@ -1,22 +1,14 @@
 ---
 title: Install Komorebi
 lede: Komorebi on your PC in about two minutes.
-description: Install Komorebi on Windows 10 or 11 (64-bit) in a few clicks, or unzip the portable copy, and get past the SmartScreen warning.
+description: Check the Komorebi download, install it on Windows 10 or 11 (64-bit) or unzip the portable copy, then add or import an account.
 ---
 
 1. Press **Download for Windows** on the [download page](/download).
-2. Run the installer. It needs no administrator rights.
-3. Press **Add your email account**. Then [add your account](/docs/adding-an-account).
+2. Run the installer. The default installation for your Windows user needs no administrator rights.
+3. On the welcome screen, [add your email account](/docs/adding-an-account) or [import accounts and signatures from classic Outlook](/docs/adding-an-account#outlook).
 
-> **If Windows protected your PC.** The installer is not code-signed yet, so SmartScreen may warn the first time. Check the file (below), then choose **More info** and **Run anyway**.
-
-<details>
-<summary>Check the file first</summary>
-
-- In PowerShell, in the download folder, run `(Get-FileHash .\komorebi-<version>-setup.exe).Hash.ToLower()`.
-- The result must match the SHA-256 on the download page and the line for that file in the release's `SHA256SUMS`.
-
-</details>
+> **Windows SmartScreen may show a warning.** The installer has no Authenticode signature yet. [Check the file’s SHA-256](/download#check) before opening it. The download page has a PowerShell command for each file.
 
 <details>
 <summary>Other ways to install</summary>
@@ -28,12 +20,12 @@ description: Install Komorebi on Windows 10 or 11 (64-bit) in a few clicks, or u
 </details>
 
 <details>
-<summary>Coming from 0.7</summary>
+<summary>Upgrading from 0.7 or 1.0</summary>
 
-Install over it. Your accounts, mail, rules, contacts and settings carry over.
+Install over the previous version. Your accounts, mail, rules, contacts and settings carry over. To change the theme or choose a background, open [Settings > Appearance](/docs/appearance).
 
 </details>
 
 ## Uninstall
 
-Use Windows Settings > Apps. The uninstaller asks whether to delete `%LOCALAPPDATA%\komorebi` too; No is the default. Saved passwords stay until you [remove your data](/docs/remove-your-data).
+To clear saved passwords, [remove your data](/docs/remove-your-data) before uninstalling. Then use **Windows Settings > Apps**. The uninstaller asks whether to delete `%LOCALAPPDATA%\komorebi` too. The default is **No**.

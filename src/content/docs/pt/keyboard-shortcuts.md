@@ -20,6 +20,16 @@ description: Os atalhos de teclado mais usados no Komorebi, para ler, escrever e
 | <kbd>Ctrl+Shift+I</kbd> | Ir para a Caixa de entrada |
 | <kbd>F5</kbd> | Atualizar |
 
+## Pastas
+
+Use o **+** junto ao nome da conta ou abra o menu de uma pasta na barra lateral. As alterações aplicam-se à pasta no servidor de correio.
+
+| Tecla | Faz |
+|---|---|
+| <kbd>Ctrl+Shift+N</kbd> | Criar uma pasta |
+| <kbd>F2</kbd> | Mudar o nome da pasta selecionada |
+| <kbd>Delete</kbd> | Ver o que vai ser eliminado antes de confirmar |
+
 ## Escrever
 
 | Tecla | Faz |

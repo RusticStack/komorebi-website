@@ -1,21 +1,29 @@
 ---
 title: Escrever e enviar correio
 lede: Escreva, envie, e tenha uns segundos para mudar de ideias.
-description: Escreva no Komorebi correio formatado ou em texto simples, junte destinatários e anexos, e desfaça um envio em poucos segundos.
+description: Escreva no Komorebi correio formatado ou em texto simples, insira imagens na mensagem, anexe ficheiros e desfaça um envio.
 ---
 
 1. Prima <kbd>Ctrl+N</kbd> para **Novo correio**. Responda com <kbd>Ctrl+R</kbd>, responda a todos com <kbd>Ctrl+Shift+R</kbd>, reencaminhe com <kbd>Ctrl+Shift+F</kbd>.
 2. Escreva o destinatário e a mensagem.
 3. Prima <kbd>Ctrl+Enter</kbd>.
 
-A mensagem espera 5 segundos na Caixa de saída. Prima **Desfazer** para a recuperar.
+Por predefinição, a mensagem espera 5 segundos na Caixa de saída. Prima **Desfazer** para a recuperar.
 
 <details>
-<summary>Destinatários e escrita</summary>
+<summary>Destinatários e formatação</summary>
 
 - Os endereços passam a etiquetas depois de uma vírgula, de um ponto e vírgula ou de <kbd>Enter</kbd>. As sugestões vêm dos seus contactos. **Cc** e **Cco** estão no fim do campo Para.
-- Uma mensagem sem formatação segue em texto simples.
-- Anexe ficheiros com <kbd>Ctrl+Shift+A</kbd>, arraste-os para a janela, ou cole ficheiros copiados no Explorador de Ficheiros. Até 25 MB no total.
+- Na barra de formatação, mude o tipo de letra, o tamanho ou a cor, adicione listas e hiperligações ou cite texto. Abra **Mais** para ver as ferramentas que não cabem na barra. Uma mensagem sem formatação segue em texto simples.
+
+</details>
+
+<details>
+<summary>Imagens e anexos</summary>
+
+- Arraste, cole ou insira uma imagem PNG, JPEG, GIF ou WebP no corpo da mensagem e ajuste o tamanho. A imagem segue com a mensagem e o destinatário pode vê-la sem a transferir da Internet.
+- Para anexar um ficheiro, prima <kbd>Ctrl+Shift+A</kbd>, arraste-o para a janela ou cole um ficheiro copiado no Explorador de Ficheiros.
+- Só o seu servidor de correio limita o tamanho dos anexos. Se premir **Enviar** logo a seguir, o Komorebi acaba de copiar o ficheiro antes de enviar a mensagem.
 
 </details>
 
