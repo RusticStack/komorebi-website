@@ -1,4 +1,5 @@
 import { localePath, type Locale } from "./i18n";
+import { releaseId } from "./release-notes";
 import { AUTHOR, LATEST_RELEASE_URL, REPO_URL, RUSTICSTACK_URL, SITE_NAME, SITE_URL } from "./site";
 import { getRelease } from "./upstream";
 
@@ -42,7 +43,7 @@ export function softwareApplication(locale: Locale): JsonLd {
       ? "Uma pequena aplicação de email privada para Windows 10 e 11. IMAP e SMTP, sem IA e sem telemetria."
       : "A small, private email app for Windows 10 and 11. IMAP and SMTP, with no AI and no telemetry.",
     applicationCategory: "CommunicationApplication",
-    applicationSubCategory: "Email client",
+    applicationSubCategory: pt ? "Cliente de email" : "Email client",
     operatingSystem: "Windows 10, Windows 11",
     processorRequirements: "x64",
     inLanguage: ["en", "pt-PT"],
@@ -54,7 +55,7 @@ export function softwareApplication(locale: Locale): JsonLd {
       ? {
           softwareVersion: release.version,
           datePublished: release.publishedAt.slice(0, 10),
-          releaseNotes: absolute(localePath(locale, "/changelog")),
+          releaseNotes: `${absolute(localePath(locale, "/changelog"))}#${releaseId(release.version)}`,
           ...(release.installer?.size ? { fileSize: `${(release.installer.size / 1_000_000).toFixed(1)} MB` } : {}),
         }
       : {}),

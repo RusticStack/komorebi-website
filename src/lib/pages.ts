@@ -9,7 +9,7 @@ export type PageEntry = { path: string; sources: string[]; release?: boolean };
 
 export function allPages(): PageEntry[] {
   return [
-    { path: "/", sources: ["src/views/Home.astro"] },
+    { path: "/", sources: ["src/views/Home.astro"], release: true },
     { path: "/download", sources: ["src/views/Download.astro"], release: true },
     { path: "/docs", sources: ["src/views/DocsHome.astro", "src/content/docs"] },
     ...DOC_SLUGS.map((slug) => ({

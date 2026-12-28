@@ -19,28 +19,28 @@ const source = `${REPO_URL}/blob/${release?.tag ?? "main"}/PRIVACY.md`;
 
 const summary = pt
   ? [
-      "O Komorebi não tem telemetria, anúncios nem estatísticas, e não envia relatórios de falhas.",
-      "Não existe nenhum servidor nem conta do Komorebi.",
-      "Liga apenas aos servidores de correio e CardDAV que configurar, sempre com TLS ou STARTTLS.",
-      "Só procura as definições do seu domínio quando o pede, e envia apenas o nome do domínio.",
-      "As imagens remotas de uma mensagem só são transferidas quando escolhe.",
+      "Não há servidor do Komorebi, telemetria, anúncios, estatísticas nem envio de relatórios de falhas.",
+      "O correio usa TLS ou STARTTLS. Pode sincronizar os contactos com o seu servidor CardDAV.",
+      "Ao procurar as definições da conta, o Komorebi envia apenas o domínio do endereço de email.",
+      "Por predefinição, o Komorebi pode pedir ícones ao site do seu domínio. Desative esta opção em Definições > Privacidade.",
+      "As imagens remotas de uma mensagem só são transferidas com a sua autorização.",
+      "O ecrã de boas-vindas procura contas e assinaturas locais do Outlook clássico. Nunca lê as palavras-passe guardadas no Outlook.",
       "Procurar atualizações é um pedido ao GitHub, quando o pede ou no máximo uma vez por dia se ativar a verificação automática.",
-      "O correio, os contactos, as regras e as definições ficam em %LOCALAPPDATA%\\komorebi, neste PC.",
+      "Pode cifrar a cache de correio em %LOCALAPPDATA%\\komorebi. As cópias de anexos de rascunhos e de anexos abertos ficam por cifrar.",
       "As palavras-passe ficam apenas no Gestor de Credenciais do Windows.",
-      "Pode cifrar a cache local com uma chave que só o seu utilizador do Windows desbloqueia.",
-      "Definições > Privacidade > Remover todos os dados apaga tudo o que o Komorebi guardou neste PC.",
+      "Repor aspeto apaga a cópia da imagem de fundo. Em Privacidade, Remover todos os dados apaga a cache e as palavras-passe das contas.",
     ]
   : [
-      "Komorebi has no telemetry, ads or analytics, and uploads no crash reports.",
-      "There is no Komorebi server and no Komorebi account.",
-      "It connects only to the mail and CardDAV servers you set up, always over TLS or STARTTLS.",
-      "It looks up your domain's settings only when you ask, and sends only the domain name.",
+      "There is no Komorebi server, telemetry, advertising or analytics. Komorebi never uploads crash reports.",
+      "Mail connections use TLS or STARTTLS. You can sync contacts with your CardDAV server.",
+      "When you look up account settings, Komorebi sends only the domain part of your email address.",
+      "Komorebi may request account icons from your domain’s website by default. Turn this off in Settings > Privacy.",
       "Remote images in a message load only when you choose.",
+      "The welcome screen checks this PC for classic Outlook accounts and signatures. Komorebi never reads Outlook’s saved passwords.",
       "An update check is one request to GitHub, when you ask or at most once a day if you turn on automatic checks.",
-      "Your mail, contacts, rules and settings stay in %LOCALAPPDATA%\\komorebi on this PC.",
+      "You can encrypt the mail cache in %LOCALAPPDATA%\\komorebi. Copies of draft attachments and opened attachments stay unencrypted.",
       "Passwords are kept only in Windows Credential Manager.",
-      "You can encrypt the local cache with a key only your Windows user can unlock.",
-      "Settings > Privacy > Remove all data deletes everything Komorebi stored on this PC.",
+      "Reset appearance deletes the background picture copy. In Privacy, Remove all data clears the cache and account passwords.",
     ];
 ---
 
@@ -63,6 +63,7 @@ const summary = pt
         {summary.map((line) => <li>{line}</li>)}
       </ol>
       <div class="prose">
+        <p><a href={localePath(locale, "/docs/privacy-and-network")}>{pt ? "Gerir os pedidos de ícones e imagens" : "Manage icon and image requests"}</a> · <a href={localePath(locale, "/docs/remove-your-data")}>{pt ? "Remover os seus dados" : "Remove your data"}</a></p>
         <h2 id="statement">{pt ? "A declaração completa" : "The full statement"}</h2>
         <p>
           {pt ? "A declaração de privacidade do Komorebi, tal como está no " : "Komorebi's privacy statement, as it stands in the "}

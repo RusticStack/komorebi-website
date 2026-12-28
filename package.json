@@ -12,6 +12,7 @@
   "scripts": {
     "upstream": "node scripts/upstream.mjs",
     "sync:upstream": "node scripts/upstream.mjs --snapshot",
+    "test": "node --test scripts/upstream.test.mjs",
     "og": "node scripts/render-og.mjs",
     "images": "node scripts/prepare-images.mjs",
     "posters": "node scripts/posters.mjs",

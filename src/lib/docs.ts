@@ -8,7 +8,7 @@ import { headings, renderMarkdown, splitFrontMatter, textOf } from "./markdown";
 // of the page list and of the previous and next links.
 
 export const DOC_GROUPS: { key: string; title: Record<Locale, string>; pages: string[] }[] = [
-  { key: "start", title: { en: "Get started", pt: "Começar" }, pages: ["getting-started", "adding-an-account"] },
+  { key: "start", title: { en: "Get started", pt: "Começar" }, pages: ["getting-started", "adding-an-account", "appearance"] },
   {
     key: "daily",
     title: { en: "Daily use", pt: "No dia a dia" },

@@ -15,30 +15,18 @@ const pt = locale === "pt";
 const [latest, ...older] = releases();
 const release = getRelease();
 const source = `${REPO_URL}/blob/${release?.tag ?? "main"}/CHANGELOG.md`;
-// Komorebi 1.0 in short, in the page's language, above its English entry (from its CHANGELOG.md).
-const v1 = pt
-  ? {
-      title: "O Komorebi 1.0 em resumo",
-      points: [
-        "Uma interface nova, em GPUI e DirectX 11, a seguir o Fluent 2, sobre o mesmo motor de correio. As contas, a cache, as regras, os contactos e as definições passam para a nova versão sem nada ser convertido.",
-        "Um aspeto novo: o selo K cor de dióspiro como ícone da aplicação, na área de notificação e nas notificações.",
-        "Teclas de acesso: mantenha Alt premida para ver a letra dos comandos principais.",
-        "O calendário sai da 1.0 e deverá voltar numa versão posterior. Os convites continuam a aparecer num cartão, com Guardar .ics.",
-        "A memória e o processador usados em repouso são mais altos do que na 0.7; está prevista a sua redução. Os temas de alto contraste não são suportados.",
-        "Além do instalador, há um zip portátil com o komorebi.exe.",
-      ],
-    }
-  : {
-      title: "Komorebi 1.0 in short",
-      points: [
-        "A new interface, on GPUI and DirectX 11 and following Fluent 2, over the same mail engine. Accounts, the cache, rules, contacts and settings carry over, with nothing converted.",
-        "A new look: the persimmon K seal as the app icon, in the notification area and on notifications.",
-        "Access keys: hold Alt to see the letter of the main commands.",
-        "The calendar is left out of 1.0 and planned to return in a later version. Invitations still show on a card, with Save .ics.",
-        "Idle memory and CPU use are higher than in 0.7; reducing them is planned. High contrast themes are not supported.",
-        "Besides the installer, there is a portable zip with komorebi.exe.",
-      ],
-    };
+// Keep translations attached to their own release when a newer tag arrives.
+const summaries: Record<string, string> = {
+  "1.1.2": pt
+    ? "Em Definições > Aspeto, escolha um tema, ajuste as cores ou use uma imagem de fundo com painéis translúcidos. O aspeto inicial mantém-se até o alterar."
+    : "In Settings > Appearance, pick a theme, adjust colours or add a background picture with translucent panes. The default look stays the same until you change it.",
+  "1.1.1": pt
+    ? "Ao iniciar sessão, o Komorebi indica quando precisa de uma palavra-passe de aplicação e abre a página do fornecedor a seu pedido. A animação da paisagem ficou mais suave."
+    : "Sign-in explains when you need an app password and can open your provider’s page to create one. The Rest scene moves more smoothly.",
+  "1.1.0": pt
+    ? "Adicione imagens às mensagens e às assinaturas, crie e organize pastas na barra lateral e importe contas e assinaturas do Outlook clássico. O limite dos anexos depende do servidor."
+    : "Add pictures to messages and signatures, manage folders in the sidebar and import accounts and signatures from classic Outlook. Your mail server sets the attachment limit.",
+};
 ---
 
 <Base
@@ -55,29 +43,27 @@ const v1 = pt
     <article class="page">
       <h1>{t.changelog}</h1>
       <p class="lede">
-        {pt ? "Cada versão, a mais recente primeiro. O texto vem do " : "Every release, latest first. The text comes from "}
-        <a href={source} rel="noopener">CHANGELOG.md</a>{pt ? " e está em inglês." : "."}
+        {pt ? "Versões da mais recente para a mais antiga. As notas completas, em inglês, vêm do " : "Every release, latest first. Full notes come from "}
+        <a href={source} rel="noopener">CHANGELOG.md</a>.
         {" "}<a href="/releases.xml">RSS</a>.
       </p>
       {
         latest && (
-          <section class="prose release" lang="en" aria-labelledby={latest.id}>
+          <section class="prose release" aria-labelledby={latest.id}>
             <div class="release-head">
               <h2 id={latest.id}>{latest.version}</h2>
-              <span class="tag" lang={pt ? "pt-PT" : "en"}>{t.latest}</span>
+              <span class="tag">{t.latest}</span>
               <time datetime={latest.date}>{formatDate(latest.date, locale)}</time>
             </div>
-            {latest.version === "1.0.0" && (
-              <div class="release-summary" lang={pt ? "pt-PT" : "en"}>
-                <p><strong>{v1.title}</strong></p>
-                <ul>
-                  {v1.points.map((point) => (
-                    <li>{point}</li>
-                  ))}
-                </ul>
-              </div>
+            {summaries[latest.version] && (
+              <p class="release-summary">
+                {summaries[latest.version]}
+                {latest.version === "1.1.2" && (
+                  <> <a href={localePath(locale, "/docs/appearance")}>{pt ? "Mudar o tema" : "Change the theme"}</a>.</>
+                )}
+              </p>
             )}
-            <Fragment set:html={latest.html} />
+            <div lang="en" set:html={latest.html} />
           </section>
         )
       }
@@ -91,6 +77,7 @@ const v1 = pt
                   {entry.version}
                   <time datetime={entry.date}>{formatDate(entry.date, locale)}</time>
                 </summary>
+                {summaries[entry.version] && <p class="release-summary">{summaries[entry.version]}</p>}
                 <div lang="en" set:html={entry.html} />
               </details>
             ))}

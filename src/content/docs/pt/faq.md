@@ -14,11 +14,11 @@ Qualquer fornecedor com IMAP e SMTP e uma palavra-passe ou palavra-passe de apli
 
 ## Funciona com Gmail ou Outlook.com?
 
-O Gmail funciona, com uma palavra-passe de aplicação. O Outlook.com e o Microsoft 365 ainda não: requerem início de sessão da Microsoft, que o Komorebi não tem, e a lista avisa.
+O Gmail funciona se a sua conta permitir [criar uma palavra-passe de aplicação](/pt/docs/adding-an-account). O Outlook.com e o Microsoft 365 exigem início de sessão da Microsoft, que o Komorebi não suporta. [Importar do Outlook clássico](/pt/docs/adding-an-account#outlook) também requer uma conta compatível.
 
 ## Porque é que o SmartScreen avisa?
 
-O instalador ainda não tem assinatura Authenticode. Confirme o SHA-256 na [página de transferência](/pt/download) e escolha **Mais informações** e **Executar mesmo assim**.
+O instalador ainda não tem assinatura Authenticode. [Confirme o SHA-256 do ficheiro](/pt/download#check) antes de o abrir.
 
 ## Envia alguma coisa a quem o faz?
 
@@ -28,13 +28,17 @@ Não. Não há telemetria nem servidor do Komorebi. Veja [o que sai do seu PC](/
 
 Inglês e português europeu. Segue o idioma de apresentação do Windows; **Definições > Geral > Idioma** pode fixar um.
 
-## O que mudou no Komorebi 1.0?
+## Onde se muda o tema?
 
-Uma interface nova sobre o mesmo motor de correio. As contas, o correio, as regras, os contactos e as definições passam para a nova versão. A memória e o processador em repouso são mais altos do que na 0.7, e está prevista a sua redução. Os temas de alto contraste não são suportados. Veja as [alterações](/pt/changelog).
+Abra [Definições > Aspeto](/pt/docs/appearance) para seguir o Windows, escolher um tema claro ou escuro ou definir as cores e o fundo. Não há temas de alto contraste.
+
+## O que mudou no Komorebi 1.1?
+
+Pode [inserir imagens nas mensagens](/pt/docs/composer), [usar tabelas nas assinaturas](/pt/docs/signatures), [gerir pastas](/pt/docs/keyboard-shortcuts#pastas) e importar contas do Outlook clássico. Sem mensagem selecionada, vê o correio por ler e os rascunhos. Quando já leu tudo, surge uma paisagem animada. Veja as [alterações](/pt/changelog).
 
 ## Tem calendário?
 
-Não na 1.0; está previsto para uma versão posterior. Um convite para uma reunião continua a aparecer num cartão com **Aceitar**, **Provisório**, **Recusar** (a resposta vai só para o organizador) e **Guardar .ics**.
+Não. Os convites aparecem num cartão com **Aceitar**, **Provisório** e **Recusar**. A resposta vai só para o organizador. Use **Guardar .ics** para abrir o convite na sua aplicação de calendário.
 
 ## Funciona em Arm, macOS ou Linux?
 

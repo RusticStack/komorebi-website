@@ -5,6 +5,163 @@ All notable changes to Komorebi are recorded here. The format follows
 follow [Semantic Versioning](https://semver.org/). Each entry says what it
 changes in the local data (the cache, its folders and Credential Manager).
 
+## [1.1.2] - 2026-11-16
+
+Komorebi 1.1.2 lets you choose how Komorebi looks: colour themes, your own
+colours, a background picture and see-through panes, all in the new
+Settings > Appearance. Nothing changes until you choose it: the default
+look is the same as in 1.1.1. Your accounts, mail and settings carry over.
+Your appearance choices are saved with your other settings, and a
+background picture you choose is kept as `background.png` in a
+`cache.appearance` folder beside the cache file; Reset appearance deletes
+it.
+
+### Added
+
+- **Colour themes.** Settings > Appearance offers Komorebi (the default),
+  Outlook and GitHub, each in light and dark, as cards with a small preview
+  in their own colours. In Outlook and GitHub the buttons, toggles, links,
+  selection marks and the unread spot take the theme's accent colour. A
+  change shows at once in every window, with no restart.
+- **Your own colours.** Customise colours edits the light and dark colours
+  apart: the accent, background, panes and text, and every other colour
+  under More colours. When a pair of colours is hard to read (below the
+  WCAG AA contrast level), a warning offers Fix contrast, which changes the
+  colour as little as it can; you can still save. Export theme saves your
+  colours as a small file to share, and Import theme reads one back; a
+  file that isn't a theme is refused with a plain reason.
+- **A background picture.** Choose a PNG, JPEG or WebP picture and how it
+  fits the window (Fill, Fit, Tile or Centre), then Blur image, Dim and a
+  Vignette that fades it toward the window's edges. Two styles redraw the
+  picture: Pixel art (cell size, 8 to 64 colours, optional dithering) and
+  ASCII (characters in the picture's colours, the text colour or the
+  accent, with an Intensity). The picture is made once, off the main
+  thread, so it costs no work while you read.
+- **Translucent panes.** Once a picture or a window material shows, the
+  panes and the sidebar can let it through, with one Opacity for both or
+  each apart (never under 40%), and Blur behind panes frosts the picture
+  behind each pane. A warning says when muted text would be hard to read
+  over the picture, and at what opacity it would be readable.
+- **Window material.** Mica (Windows 11 22H2 and later) or Acrylic, with a
+  Tint.
+- **Reset appearance** returns to the default look and deletes the
+  picture. Export theme can include the background settings, never the
+  picture itself.
+
+### Changed
+
+- **Theme moved to Appearance.** The light, dark or system theme choice
+  moved from Settings > General to Settings > Appearance, which also shows
+  the text size Windows sets. The default look is unchanged.
+
+### Known limits
+
+- Menus, dialogs, the folder drawer, the composer's page and the content
+  of mail stay opaque over a background picture or a window material.
+- Window materials need Windows 11 (Mica needs 22H2 or later; on older
+  builds the window stays opaque) and have not been checked in a screen
+  capture.
+- High contrast themes are still not available.
+
+## [1.1.1] - 2026-11-16
+
+Komorebi 1.1.1 explains up front how to sign in to Gmail and other accounts
+that need an app password, and makes the Rest scene move smoothly. Your
+accounts, mail and settings carry over; nothing in your local data changes.
+
+### Added
+
+- **App passwords explained when you sign in.** For Google, Yahoo, AOL,
+  iCloud, Fastmail, Posteo and Yandex (and Zoho when two-step sign-in is
+  on), the password field asks for an app password, and a button opens the
+  provider's page to create one. Spaces in a pasted app password are
+  removed, and if the provider refuses the sign-in, Komorebi says what it
+  needs.
+
+### Changed
+
+- **A calmer Rest scene.** The Rest scene now moves smoothly, with no
+  stepping: glimmers on the lake fade in place instead of sliding across it
+  in streaks, and the fireflies, birds and mist glide. The lake now reflects
+  the ridges, the pines, the jetty, the lantern and the sun or moon.
+
+### Fixed
+
+- **Gmail's app password refusal.** When Gmail says an application-specific
+  password is required, Komorebi now reports a rejected password instead of
+  a general sign-in failure.
+- **The sun no longer jumps at sunrise** in the Rest scene.
+
+### Known limits
+
+- One-click "Sign in with Google" and "Sign in with Microsoft" are still not
+  in this version.
+- Google accounts that cannot create app passwords (Advanced Protection, or
+  sign-in with security keys only) can't be added yet.
+
+## [1.1.0] - 2026-11-16
+
+Komorebi 1.1.0 puts pictures in your messages and signatures, gives the
+composer a fuller formatting bar, lets you manage folders from the sidebar
+and brings in your accounts and signatures from classic Outlook. Your
+accounts, mail and settings carry over. The cache gains a place for
+signature pictures and account icons; a signature logo from 1.0 moves into
+its signature as a picture under the text, where it was shown before.
+
+### Added
+
+- **Pictures in the message body.** Drop, paste or insert PNG, JPEG, GIF
+  and WebP pictures into a message, and make them bigger or smaller. They
+  travel inside the message itself, so recipients see them without loading
+  anything from the web.
+- **Signatures with pictures and tables.** A signature can hold pictures
+  and a layout table, and one pasted from Outlook or Word keeps its layout,
+  merged cells and colours.
+- **Folders from the sidebar.** Create, rename and delete folders on your
+  server from the folder pane: the + on an account's line, a folder's menu,
+  Ctrl+Shift+N, F2 and Delete. Deleting asks first and says what goes with
+  the folder.
+- **Account icons.** Each account shows an icon beside its name: the icon
+  of your mail domain's website, your provider's icon, or a picture you
+  choose on the account's page. Settings > Privacy > Icons from mail domains
+  turns the website icons off.
+- **Today and Rest.** With no message selected, the reading pane shows
+  Today, your newest unread mail and the drafts waiting, or, with nothing
+  unread, an animated Rest scene that follows your PC's clock from day to
+  night.
+- **Import from classic Outlook.** The welcome and Settings > Accounts offer
+  the accounts and signatures classic Outlook keeps on this PC. You type
+  each password once (Outlook's saved passwords are never read), and your
+  mail downloads again from the server. This has not yet been tested
+  against every Outlook version.
+
+### Changed
+
+- **A fuller formatting bar,** in the order Gmail uses: font, size, bold,
+  italic, underline, text colour, alignment, lists, indent, quote,
+  strikethrough, clear formatting and link. What doesn't fit moves into
+  More. The signature editor uses the same bar.
+- **No attachment size limit.** Komorebi no longer blocks large
+  attachments; only your mail server's own limit applies.
+- **Send waits for attachment copies.** Pressing Send just after adding a
+  file now waits for Komorebi's copy of it to finish, then sends the
+  message with the whole file.
+
+### Fixed
+
+- **Fields stay readable when focused.** Moving the keyboard focus to the
+  address or subject line no longer fills the whole row with the focus
+  colour (light in the dark theme, dark in the light theme), which hid the
+  text; the focus ring is drawn around the field again.
+
+### Known limits
+
+- Google and Microsoft sign-in are not in this version: Outlook.com and
+  Microsoft 365 accounts, including ones imported from Outlook, can't be
+  added yet.
+- Pictures that a pasted or imported signature links from the web are not
+  fetched, so they are left out.
+
 ## [1.0.2] - 2026-11-14
 
 Komorebi 1.0.2 is a polish release: the same features, drawn more carefully.

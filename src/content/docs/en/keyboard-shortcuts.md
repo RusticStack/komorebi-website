@@ -20,6 +20,16 @@ description: The most used keyboard shortcuts in Komorebi, for reading, writing 
 | <kbd>Ctrl+Shift+I</kbd> | Go to the Inbox |
 | <kbd>F5</kbd> | Refresh |
 
+## Folders
+
+Use the **+** beside the account name or open a folder’s menu in the sidebar. Changes apply to the folder on your mail server.
+
+| Key | Does |
+|---|---|
+| <kbd>Ctrl+Shift+N</kbd> | Create a folder |
+| <kbd>F2</kbd> | Rename the selected folder |
+| <kbd>Delete</kbd> | Review what will be deleted before confirming |
+
 ## Writing
 
 | Key | Does |
