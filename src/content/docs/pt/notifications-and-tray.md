@@ -21,6 +21,8 @@ A opção **Fazer piscar o botão da barra de tarefas** funciona independentemen
 
 Para testar, aguarde o fim da primeira sincronização e minimize o Komorebi. Envie uma mensagem nova a partir de outra conta e deixe-a por ler na Caixa de entrada. Uma [regra](/pt/docs/rules) que a mova ou marque como lida pode impedir a notificação.
 
+**Usa a versão 1.1.2?** Se uma conta estiver à espera da primeira sincronização, pode impedir as notificações das outras contas. Com alguns servidores IMAP, as notificações podem continuar a falhar mesmo depois de chegar correio. Consulte a [correção das notificações no GitHub](https://github.com/RusticStack/komorebi/pull/2) (em inglês).
+
 </details>
 
 <details>

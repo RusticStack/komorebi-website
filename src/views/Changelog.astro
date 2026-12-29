@@ -48,6 +48,23 @@ const summaries: Record<string, string> = {
         {" "}<a href="/releases.xml">RSS</a>.
       </p>
       {
+        release?.version === "1.1.2" && !release.preview && (
+          <aside class="callout" aria-labelledby="unreleased">
+            <strong id="unreleased">{pt ? "Alterações por publicar" : "Unreleased changes"}</strong>
+            <p>
+              {pt
+                ? "Na versão 1.1.2, pode não receber alertas com o Komorebi minimizado. A versão em desenvolvimento corrige esta falha e inclui o botão Testar notificação."
+                : "Version 1.1.2 can still miss alerts when Komorebi is minimised. The development build fixes this and adds a Test notification button."}
+            </p>
+            <p>
+              <a href={`${REPO_URL}/blob/main/CHANGELOG.md#unreleased`} rel="noopener">
+                {pt ? "Ver as alterações por publicar no GitHub (em inglês)" : "Read all unreleased changes on GitHub"}
+              </a>
+            </p>
+          </aside>
+        )
+      }
+      {
         latest && (
           <section class="prose release" aria-labelledby={latest.id}>
             <div class="release-head">

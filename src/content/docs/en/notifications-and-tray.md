@@ -21,6 +21,8 @@ The tray icon shows a small dot while you have unread mail. Choose **Quit** from
 
 To test, wait for the first sync to finish and minimise Komorebi. Send a new message from another account. Leave it unread in the Inbox. A [rule](/docs/rules) that files it or marks it as read can keep it silent.
 
+**Using 1.1.2?** An inbox waiting for its first sync can block alerts for other accounts. With some IMAP servers, alerts can stay silent even after mail arrives. See [the fix for missing notifications](https://github.com/RusticStack/komorebi/pull/2).
+
 </details>
 
 <details>
