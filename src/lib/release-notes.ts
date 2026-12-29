@@ -1,3 +1,5 @@
+import { REPO_URL, SITE_URL } from "./site.ts";
+
 // Shared by the refresh script and the site. Split before filtering so an undated
 // or Unreleased section can never become part of a neighbouring release.
 export function releaseNotes(source: string) {
@@ -15,4 +17,12 @@ export function releaseNotes(source: string) {
 
 export function releaseId(version: string): string {
   return "v" + version.replace(/\./g, "-");
+}
+
+export function releaseLink(version: string): string {
+  // These two dated entries have no corresponding tag or GitHub release.
+  if (version === "0.3.0" || version === "0.6.0") {
+    return `${SITE_URL}/changelog#${releaseId(version)}`;
+  }
+  return `${REPO_URL}/releases/tag/v${version}`;
 }

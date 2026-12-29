@@ -34,7 +34,9 @@ pnpm words         # help page word counts, now and on origin/main
 
 - The download buttons and JSON-LD `downloadUrl` point at that release's installer, `komorebi-<version>-setup.exe`.
 - The download page shows the version, size and date for the installer and portable zip, `komorebi-<version>-portable-x64.zip`. Each SHA-256 comes from the exact filename in `SHA256SUMS`, checked against the GitHub asset digest when available. The installer's `.sha256` file must agree.
-- The Changelog page and `/releases.xml` (RSS) render published entries from `CHANGELOG.md` in file order. The Privacy page renders `PRIVACY.md` under a ten-line summary.
+- The changelog and `/releases.xml` (RSS) use dated entries from `CHANGELOG.md` in file order. The 0.3.0 and 0.6.0 entries have no GitHub release pages, so the feed links to their notes on the site. Other entries link to their GitHub releases.
+- The changelog shows the upcoming tray notification fix separately while 1.1.2 is the current download. This notice stays out of RSS. When the fix ships, replace the notice with translations for the new version and update both tray guides.
+- The Privacy page renders `PRIVACY.md` under a ten-line summary.
 
 When GitHub is unavailable or the release is incomplete, a normal build uses the snapshot committed in `upstream/`. Set `KOMOREBI_UPSTREAM_OFFLINE=1` to force this mode. The online build warns if the committed tag lags behind GitHub.
 

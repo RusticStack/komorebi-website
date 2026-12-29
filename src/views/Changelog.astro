@@ -89,13 +89,14 @@ const summaries: Record<string, string> = {
           <section class="prose release" aria-labelledby="older">
             <h2 id="older">{pt ? "Versões anteriores" : "Earlier releases"}</h2>
             {older.map((entry) => (
-              <details class="older" id={entry.id}>
+              <details class="older">
                 <summary>
                   {entry.version}
                   <time datetime={entry.date}>{formatDate(entry.date, locale)}</time>
                 </summary>
-                {summaries[entry.version] && <p class="release-summary">{summaries[entry.version]}</p>}
-                <div lang="en" set:html={entry.html} />
+                {/* Target the first item inside the disclosure so the browser opens it. */}
+                {summaries[entry.version] && <p id={entry.id} class="release-summary">{summaries[entry.version]}</p>}
+                <div id={summaries[entry.version] ? undefined : entry.id} lang="en" set:html={entry.html} />
               </details>
             ))}
           </section>

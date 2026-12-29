@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { releases } from "../lib/changelog";
 import { absolute } from "../lib/seo";
-import { REPO_URL } from "../lib/site";
+import { releaseLink } from "../lib/release-notes";
 import { getRelease } from "../lib/upstream";
 
 // An RSS 2.0 feed of Komorebi releases, from CHANGELOG.md at the latest release tag.
@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     return [
       "<item>",
       `<title>Komorebi ${escape(entry.version)}</title>`,
-      `<link>${REPO_URL}/releases/tag/v${escape(entry.version)}</link>`,
+      `<link>${escape(releaseLink(entry.version))}</link>`,
       `<guid isPermaLink="false">komorebi-${escape(entry.version)}</guid>`,
       `<pubDate>${published(entry)}</pubDate>`,
       `<description>${escape(entry.html)}</description>`,
