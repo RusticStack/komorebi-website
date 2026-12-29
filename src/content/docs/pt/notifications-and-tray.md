@@ -1,22 +1,34 @@
 ---
 title: Receber notificações
 lede: Saiba quando chega correio, sem manter a janela aberta.
-description: Ative no Komorebi as notificações do Windows para correio novo, mantenha-o na área de notificação com um ponto de não lidas e inicie-o com o Windows.
+description: Receba alertas de correio novo com o Komorebi na área de notificação. Saiba o que fazer se o botão piscar sem aparecer uma faixa ou se não ouvir som.
 ---
 
 1. Abra **Definições > Geral**.
 2. Ative **Notificações de correio novo**.
 3. Ative **Continuar na área de notificação**, para que fechar a janela deixe o correio continuar a chegar.
 
-O ícone na área de notificação mostra um pequeno ponto enquanto tiver correio por ler. Saia pelo menu do ícone, que também tem **Pausar notificações**.
+O ícone na área de notificação mostra um pequeno ponto enquanto tiver correio por ler. Escolha **Sair** no menu do ícone para deixar de verificar o correio.
+
+<details>
+<summary>O botão pisca na barra de tarefas, mas não aparece uma faixa ou não se ouve som</summary>
+
+A opção **Fazer piscar o botão da barra de tarefas** funciona independentemente das notificações.
+
+1. Clique com o botão direito do rato no ícone do Komorebi na área de notificação. Confirme que **Pausar notificações** está desmarcada. O Komorebi guarda esta opção mesmo depois de reiniciar.
+2. No Komorebi, abra **Definições > Contas**, escolha a conta e ative **Notificações desta conta**.
+3. Consulte as [definições de notificações do Windows](https://support.microsoft.com/pt-pt/windows/experience/notifications-and-do-not-disturb-in-windows). No Windows 11, abra **Definições > Sistema > Notificações** e verifique a opção **Não incomodar**. No Windows 10, em **Sistema**, veja **Notificações e ações** e **Auxiliar de concentração**. Se o Komorebi aparecer na lista de aplicações, verifique as opções de faixas e de som.
+
+Para testar, aguarde o fim da primeira sincronização e minimize o Komorebi. Envie uma mensagem nova a partir de outra conta e deixe-a por ler na Caixa de entrada. Uma [regra](/pt/docs/rules) que a mova ou marque como lida pode impedir a notificação.
+
+</details>
 
 <details>
 <summary>Mais opções</summary>
 
-- **Mostrar o remetente e o assunto:** desative para ver só "Novo correio", por exemplo no ecrã de bloqueio.
+- Desative **Mostrar o remetente e o assunto** para ocultar os detalhes das mensagens num ecrã partilhado.
 - **Iniciar com o Windows** abre o Komorebi na área de notificação quando entra no Windows. Escreve um valor, `Komorebi`, em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, e remove-o quando o desativa.
-- A página de cada conta pode deixar essa conta de fora.
 
 </details>
 
-As notificações são feitas neste PC; não há serviço push. A primeira transferência de uma conta nova nunca notifica.
+O Komorebi cria as notificações neste PC. Não mostra notificações durante a primeira transferência de uma conta nova nem enquanto utiliza a janela de correio.
