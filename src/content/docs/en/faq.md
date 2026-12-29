@@ -28,6 +28,10 @@ No. There is no telemetry and no Komorebi server. See [what leaves your PC](/doc
 
 English and European Portuguese. It follows the Windows display language; **Settings > General > Language** can pin one.
 
+## Why does the taskbar flash without a banner or sound?
+
+Komorebi controls the flash separately. [Check the tray menu, your account and Windows notifications](/docs/notifications-and-tray), then test with a new message while Komorebi is minimised.
+
 ## Where did the theme setting go?
 
 Open [Settings > Appearance](/docs/appearance) to follow Windows, pick a light or dark theme or set your own colours and background. High contrast themes are unavailable.

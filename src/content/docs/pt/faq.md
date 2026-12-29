@@ -28,6 +28,10 @@ Não. Não há telemetria nem servidor do Komorebi. Veja [o que sai do seu PC](/
 
 Inglês e português europeu. Segue o idioma de apresentação do Windows; **Definições > Geral > Idioma** pode fixar um.
 
+## Porque pisca o botão na barra de tarefas sem aparecer uma faixa ou se ouvir som?
+
+O Komorebi controla o piscar do botão em separado. [Verifique o menu do ícone, a conta e as notificações do Windows](/pt/docs/notifications-and-tray). Depois, teste com uma mensagem nova e o Komorebi minimizado.
+
 ## Onde se muda o tema?
 
 Abra [Definições > Aspeto](/pt/docs/appearance) para seguir o Windows, escolher um tema claro ou escuro ou definir as cores e o fundo. Não há temas de alto contraste.
