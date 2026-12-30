@@ -5,16 +5,16 @@ description: Get new mail alerts while Komorebi is in the tray. Check what to do
 ---
 
 1. Open **Settings > General**.
-2. Turn on **Notifications for new mail**.
+2. Check that **Notifications for new mail** is on. It starts on, as does **Show the sender and subject**. Turn off the second switch to hide message details on a shared screen.
 3. Under **Banner and sound**, choose **Test notification**. Komorebi asks Windows to show a sample alert without sending or receiving mail.
-4. Turn on **Keep running in the notification area** to keep checking for mail after you close the window.
+4. To keep checking for mail after you close the window, turn on **Keep running in the notification area**. This option starts off.
 
 The tray icon shows a small dot while you have unread mail. Choose **Quit** from its menu to stop checking for mail.
 
 <details>
 <summary>The taskbar flashes but there’s no banner or sound</summary>
 
-**Flash the taskbar button** works independently of notifications. If you don’t see **Test notification**, [update Komorebi](/docs/updates). Version 1.1.3 fixes missed alerts when another account is still syncing for the first time and on some IMAP servers.
+**Flash the taskbar button** starts off and works independently of notifications. If you don’t see **Test notification**, [update Komorebi](/docs/updates). Version 1.1.3 fixes missed alerts when another account is still syncing for the first time and on some IMAP servers.
 
 1. Right-click Komorebi in the tray. Make sure **Pause notifications** is unchecked. This setting survives a restart.
 2. In Komorebi, open **Settings > Accounts**, choose the account and turn on **Notifications for this account**.
@@ -29,7 +29,7 @@ If the sample works but new mail stays silent, wait for the account’s first sy
 <details>
 <summary>More options</summary>
 
-- Turn off **Show the sender and subject** to hide message details on a shared screen.
+- To silence one account, turn off **Notifications for this account** in **Settings > Accounts**.
 - **Start with Windows** starts Komorebi in the notification area when you sign in. It writes one value, `Komorebi`, under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and removes it when you turn it off.
 
 </details>

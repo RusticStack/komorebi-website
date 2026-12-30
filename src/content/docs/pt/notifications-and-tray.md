@@ -5,16 +5,16 @@ description: Receba alertas de correio novo com o Komorebi na área de notifica�
 ---
 
 1. Abra **Definições > Geral**.
-2. Ative **Notificações de correio novo**.
+2. Confirme que **Notificações de correio novo** está ativa. Esta opção e **Mostrar o remetente e o assunto** estão ativas por predefinição. Desative a segunda para ocultar os detalhes das mensagens num ecrã partilhado.
 3. Em **Faixa e som**, escolha **Testar notificação**. O Komorebi pede ao Windows que mostre um alerta de exemplo sem enviar nem receber correio.
-4. Ative **Continuar na área de notificação** para continuar a receber correio depois de fechar a janela.
+4. Para continuar a receber correio depois de fechar a janela, ative **Continuar na área de notificação**. Esta opção está desativada por predefinição.
 
 O ícone na área de notificação mostra um pequeno ponto enquanto tiver correio por ler. Escolha **Sair** no menu do ícone para deixar de verificar o correio.
 
 <details>
 <summary>O botão pisca na barra de tarefas, mas não aparece uma faixa ou não se ouve som</summary>
 
-A opção **Fazer piscar o botão da barra de tarefas** funciona independentemente das notificações. Se não vir **Testar notificação**, [atualize o Komorebi](/pt/docs/updates). A versão 1.1.3 corrige falhas nas notificações durante a primeira sincronização de outra conta e em alguns servidores IMAP.
+A opção **Fazer piscar o botão da barra de tarefas** está desativada por predefinição e funciona independentemente das notificações. Se não vir **Testar notificação**, [atualize o Komorebi](/pt/docs/updates). A versão 1.1.3 corrige falhas nas notificações durante a primeira sincronização de outra conta e em alguns servidores IMAP.
 
 1. Clique com o botão direito do rato no ícone do Komorebi na área de notificação. Confirme que **Pausar notificações** está desmarcada. O Komorebi guarda esta opção mesmo depois de reiniciar.
 2. No Komorebi, abra **Definições > Contas**, escolha a conta e ative **Notificações desta conta**.
@@ -29,7 +29,7 @@ Se receber o alerta de exemplo, mas não receber avisos de correio novo, aguarde
 <details>
 <summary>Mais opções</summary>
 
-- Desative **Mostrar o remetente e o assunto** para ocultar os detalhes das mensagens num ecrã partilhado.
+- Para silenciar uma conta, desative **Notificações desta conta** em **Definições > Contas**.
 - **Iniciar com o Windows** abre o Komorebi na área de notificação quando entra no Windows. Escreve um valor, `Komorebi`, em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, e remove-o quando o desativa.
 
 </details>
