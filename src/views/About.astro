@@ -41,7 +41,7 @@ const pt = locale === "pt";
                 O Komorebi é feito por {AUTHOR}, como um projeto <a href={RUSTICSTACK_URL} rel="noopener">RusticStack</a>. É gratuito e de código aberto, com a licença GPL-3.0-or-later, e o código, os pedidos e todas as versões estão públicos no <a href={REPO_URL} rel="noopener">GitHub</a>. Komorebi é a palavra japonesa para a luz do sol que passa entre as folhas.
               </p>
               <p>
-                O Komorebi ajuda a ler, organizar e enviar correio, sem IA nem telemetria. As notificações, o ícone na área de notificação e o início com o Windows ficam desligados até os ativar. Veja <a href={localePath(locale, "/docs/privacy-and-network")}>quando o Komorebi se liga à Internet</a>.
+                O Komorebi ajuda a ler, organizar e enviar correio, sem IA nem telemetria. As <a href={localePath(locale, "/docs/notifications-and-tray")}>notificações de correio novo</a> estão ativas por predefinição. Cabe-lhe escolher se o Komorebi continua a funcionar depois de fechar a janela e se inicia com o Windows. Veja <a href={localePath(locale, "/docs/privacy-and-network")}>quando o Komorebi se liga à Internet</a>.
               </p>
             </>
           ) : (
@@ -50,7 +50,7 @@ const pt = locale === "pt";
                 Komorebi is made by {AUTHOR} as a <a href={RUSTICSTACK_URL} rel="noopener">RusticStack</a> project. It is free and open source under GPL-3.0-or-later, and the code, the issues and every release are public on <a href={REPO_URL} rel="noopener">GitHub</a>. Komorebi is Japanese for sunlight filtering through leaves.
               </p>
               <p>
-                Komorebi helps you read, organise and send mail without AI or telemetry. Notifications, the tray icon and starting with Windows stay off until you turn them on. See <a href={localePath(locale, "/docs/privacy-and-network")}>when Komorebi connects to the internet</a>.
+                Komorebi helps you read, organise and send mail without AI or telemetry. <a href={localePath(locale, "/docs/notifications-and-tray")}>New-mail notifications</a> are on by default. Keeping Komorebi running after you close the window and starting it with Windows are both optional. See <a href={localePath(locale, "/docs/privacy-and-network")}>when Komorebi connects to the internet</a>.
               </p>
             </>
           )
