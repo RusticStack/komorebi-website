@@ -5,7 +5,7 @@
 //   node scripts/check-seo.mjs [dist]
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { releaseId, releaseNotes } from "../src/lib/release-notes.ts";
+import { releaseId, releaseLink, releaseNotes } from "../src/lib/release-notes.ts";
 
 const SITE = "https://komorebi.rusticstack.com";
 const root = resolve(process.argv[2] ?? "dist");
@@ -148,7 +148,7 @@ const rss = read("releases.xml");
 const items = rss.match(/<item>[\s\S]*?<\/item>/g) ?? [];
 if (items.length !== notes.length || notes.some(({ version }, i) =>
   !items[i].includes(`<title>Komorebi ${version}</title>`) ||
-  !items[i].includes(`/releases/tag/v${version}</link>`) ||
+  !items[i].includes(`<link>${releaseLink(version)}</link>`) ||
   !items[i].includes(`>komorebi-${version}</guid>`)
 )) problems.push("RSS items do not match changelog order");
 const published = new Date(release.publishedAt).toUTCString();

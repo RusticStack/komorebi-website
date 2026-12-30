@@ -30,7 +30,7 @@ English and European Portuguese. It follows the Windows display language; **Sett
 
 ## Why does the taskbar flash without a banner or sound?
 
-Komorebi controls the flash separately. [Check the tray menu, your account and Windows notifications](/docs/notifications-and-tray), then test with a new message while Komorebi is minimised.
+Komorebi controls the flash separately. In **Settings > General > Banner and sound**, choose **Test notification**. If the sample alert is missing or new mail stays silent, [check the tray menu, your account and Windows notifications](/docs/notifications-and-tray).
 
 ## Where did the theme setting go?
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { releaseNotes } from "../src/lib/release-notes.ts";
+import { releaseLink, releaseNotes } from "../src/lib/release-notes.ts";
 import { syncUpstream } from "./upstream.mjs";
 
 const repo = "RusticStack/komorebi";
@@ -119,4 +119,12 @@ test("only numbered, dated sections reach the changelog and RSS", () => {
     "## [2.0.0] - 2026-01-03", "Public", "## [Other]", "Not a release",
   ].join("\r\n"));
   assert.deepEqual(notes, [{ version: "2.0.0", date: "2026-01-03", markdown: "Public" }]);
+});
+
+test("RSS keeps historical notes without linking to missing GitHub releases", () => {
+  assert.equal(releaseLink("0.3.0"), "https://komorebi.rusticstack.com/changelog#v0-3-0");
+  assert.equal(releaseLink("0.6.0"), "https://komorebi.rusticstack.com/changelog#v0-6-0");
+  for (const version of ["0.4.0", "0.5.0", "0.7.0", "1.1.2", "2.0.0"]) {
+    assert.equal(releaseLink(version), `https://github.com/${repo}/releases/tag/v${version}`);
+  }
 });

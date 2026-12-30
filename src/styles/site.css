@@ -2315,6 +2315,10 @@ details.older > summary time {
   font-weight: 400;
   font-size: 0.9375rem;
 }
+/* Leave the version and date visible below the sticky header on a direct link. */
+details.older > [id] {
+  scroll-margin-top: 3.5rem;
+}
 details.older > div {
   padding: 0.5rem 1.25rem 1.5rem 2.75rem;
 }

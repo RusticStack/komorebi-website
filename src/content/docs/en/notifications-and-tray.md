@@ -6,20 +6,23 @@ description: Get new mail alerts while Komorebi is in the tray. Check what to do
 
 1. Open **Settings > General**.
 2. Turn on **Notifications for new mail**.
-3. Turn on **Keep running in the notification area**, so closing the window keeps mail arriving.
+3. Under **Banner and sound**, choose **Test notification**. Komorebi asks Windows to show a sample alert without sending or receiving mail.
+4. Turn on **Keep running in the notification area** to keep checking for mail after you close the window.
 
 The tray icon shows a small dot while you have unread mail. Choose **Quit** from its menu to stop checking for mail.
 
 <details>
 <summary>The taskbar flashes but there’s no banner or sound</summary>
 
-**Flash the taskbar button** works independently of notifications.
+**Flash the taskbar button** works independently of notifications. If you don’t see **Test notification**, [update Komorebi](/docs/updates). Version 1.1.3 fixes missed alerts when another account is still syncing for the first time and on some IMAP servers.
 
 1. Right-click Komorebi in the tray. Make sure **Pause notifications** is unchecked. This setting survives a restart.
 2. In Komorebi, open **Settings > Accounts**, choose the account and turn on **Notifications for this account**.
 3. Check [Windows notification settings](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows). On Windows 11, open **Settings > System > Notifications** and check **Do not disturb**. On Windows 10, check **Notifications & actions** and **Focus assist** under **System**. If Komorebi appears in the list of apps, check its banner and sound options.
 
-To test, wait for the first sync to finish and minimise Komorebi. Send a new message from another account. Leave it unread in the Inbox. A [rule](/docs/rules) that files it or marks it as read can keep it silent.
+If Windows accepts the test but you see no banner or hear no sound, check the Windows settings above. If Komorebi can’t send the test to Windows, restart Komorebi and try again.
+
+If the sample works but new mail stays silent, wait for the account’s first sync to finish and minimise Komorebi. Send a message from another account and leave it unread in the Inbox. A [rule](/docs/rules) that files it or marks it as read can keep it silent.
 
 </details>
 
@@ -31,4 +34,4 @@ To test, wait for the first sync to finish and minimise Komorebi. Send a new mes
 
 </details>
 
-Komorebi creates notifications on this PC. It stays quiet during a new account’s first download and while you’re using the mail window.
+Komorebi creates notifications on this PC. It skips each account’s initial download and stays quiet while you’re using the mail window.
