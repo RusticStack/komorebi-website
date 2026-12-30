@@ -30,7 +30,7 @@ Inglês e português europeu. Segue o idioma de apresentação do Windows; **Def
 
 ## Porque pisca o botão na barra de tarefas sem aparecer uma faixa ou se ouvir som?
 
-O Komorebi controla o piscar do botão em separado. [Verifique o menu do ícone, a conta e as notificações do Windows](/pt/docs/notifications-and-tray). Depois, teste com uma mensagem nova e o Komorebi minimizado.
+O Komorebi controla o piscar do botão em separado. Em **Definições > Geral > Faixa e som**, escolha **Testar notificação**. Se não receber o alerta de exemplo ou os avisos de correio novo, [verifique o menu do ícone, a conta e as notificações do Windows](/pt/docs/notifications-and-tray).
 
 ## Onde se muda o tema?
 

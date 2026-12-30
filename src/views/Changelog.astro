@@ -17,6 +17,9 @@ const release = getRelease();
 const source = `${REPO_URL}/blob/${release?.tag ?? "main"}/CHANGELOG.md`;
 // Keep translations attached to their own release when a newer tag arrives.
 const summaries: Record<string, string> = {
+  "1.1.3": pt
+    ? "O Komorebi volta a avisar quando chega correio com a janela minimizada. Em Definições > Geral, escolha Testar notificação para verificar a faixa e o som do Windows. Esta versão também corrige a pré-visualização das cores, a remoção da imagem de fundo e a importação de assinaturas do Outlook."
+    : "New-mail alerts now work independently for each inbox. Colour previews reset when you leave Settings, and you can retry just the Outlook signatures that failed to import.",
   "1.1.2": pt
     ? "Em Definições > Aspeto, escolha um tema, ajuste as cores ou use uma imagem de fundo com painéis translúcidos. O aspeto inicial mantém-se até o alterar."
     : "In Settings > Appearance, pick a theme, adjust colours or add a background picture with translucent panes. The default look stays the same until you change it.",
@@ -48,23 +51,6 @@ const summaries: Record<string, string> = {
         {" "}<a href="/releases.xml">RSS</a>.
       </p>
       {
-        release?.version === "1.1.2" && !release.preview && (
-          <aside class="callout" aria-labelledby="unreleased">
-            <strong id="unreleased">{pt ? "Alterações por publicar" : "Unreleased changes"}</strong>
-            <p>
-              {pt
-                ? "Na versão 1.1.2, pode não receber alertas com o Komorebi minimizado. A versão em desenvolvimento corrige esta falha e inclui o botão Testar notificação."
-                : "Version 1.1.2 can still miss alerts when Komorebi is minimised. The development build fixes this and adds a Test notification button."}
-            </p>
-            <p>
-              <a href={`${REPO_URL}/blob/main/CHANGELOG.md#unreleased`} rel="noopener">
-                {pt ? "Ver as alterações por publicar no GitHub (em inglês)" : "Read all unreleased changes on GitHub"}
-              </a>
-            </p>
-          </aside>
-        )
-      }
-      {
         latest && (
           <section class="prose release" aria-labelledby={latest.id}>
             <div class="release-head">
@@ -75,6 +61,9 @@ const summaries: Record<string, string> = {
             {summaries[latest.version] && (
               <p class="release-summary">
                 {summaries[latest.version]}
+                {latest.version === "1.1.3" && (
+                  <> <a href={localePath(locale, "/docs/notifications-and-tray")}>{pt ? "Verificar as notificações" : "Check your notifications"}</a>.</>
+                )}
                 {latest.version === "1.1.2" && (
                   <> <a href={localePath(locale, "/docs/appearance")}>{pt ? "Mudar o tema" : "Change the theme"}</a>.</>
                 )}
